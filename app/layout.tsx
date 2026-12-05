@@ -9,8 +9,11 @@ import { siteUrl } from "@/lib/seo";
 import { restaurantSchema } from "@/lib/schema";
 import "./globals.css";
 
-// Self-hosted variable fonts (Playfair Display + Inter) via next/font/local:
-// optimized, no external Google Fonts request, no layout shift, builds anywhere.
+// Brand fonts, self-hosted via next/font/local: Playfair Display (elegant serif
+// headings, echoing the ornate CR monogram) + Montserrat (body, nav and spaced
+// uppercase kickers, echoing the letterspaced "CÔTE RÔTIE" logo text).
+// To swap fonts later, replace the files in app/fonts/ and these two blocks —
+// the rest of the site only references --font-display / --font-body.
 const display = localFont({
   src: "./fonts/playfair-var.woff2",
   weight: "500 700",
@@ -19,7 +22,7 @@ const display = localFont({
 });
 
 const body = localFont({
-  src: "./fonts/inter-var.woff2",
+  src: "./fonts/montserrat-var.woff2",
   weight: "400 800",
   display: "swap",
   variable: "--font-body",

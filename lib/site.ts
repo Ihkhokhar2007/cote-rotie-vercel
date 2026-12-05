@@ -10,6 +10,7 @@ export const site = {
   whatsappHref:
     "https://wa.me/923162882880?text=Hello%20C%C3%B4te%20R%C3%B4tie%2C%20I%20would%20like%20to%20book%20a%20table.",
   email: "coterotiekhi@gmail.com",
+  emailHref: "mailto:coterotiekhi@gmail.com",
   instagram: "https://www.instagram.com/coterotiekhi/",
   instagramHandle: "@coterotiekhi",
   facebook: "https://www.facebook.com/coterotiekhi",
@@ -25,48 +26,40 @@ export const site = {
     { day: "Saturday", time: "11:30 AM – 12:00 AM" },
     { day: "Sunday", time: "11:30 AM – 11:30 PM" },
   ],
-  heroImage: "/images/hero.jpg",
+  heroImage: "/images/terrace-day.jpg",
 };
 
-export const galleryImages = [
-  {
-    src: "/images/hero.jpg",
-    alt: "Elegant bistro dining room with warm lighting",
-    caption: "The dining room",
-  },
-  {
-    src: "/images/terrace.jpg",
-    alt: "Outdoor garden terrace with greenery and string lights",
-    caption: "The terrace",
-  },
-  {
-    src: "/images/evening.jpg",
-    alt: "Fine dining table setting in a restaurant",
-    caption: "Evening at the bistro",
-  },
-  {
-    src: "/images/steak-frites.jpg",
-    alt: "Grilled steak with sides on a plate",
-    caption: "Steak frites",
-  },
-  {
-    src: "/images/prawn-linguine.jpg",
-    alt: "Fresh pasta dish served in a bowl",
-    caption: "Pasta, made to order",
-  },
-  {
-    src: "/images/pizza.jpg",
-    alt: "Wood-fired style pizza on a table",
-    caption: "Pizza & sharing plates",
-  },
-  {
-    src: "/images/brunch.jpg",
-    alt: "Brunch plate with eggs and coffee",
-    caption: "Weekend brunch",
-  },
-  {
-    src: "/images/dessert.jpg",
-    alt: "Chocolate dessert served in a glass",
-    caption: "Desserts",
-  },
+export type GalleryGroup = "Terrace" | "Interior" | "Food" | "Brunch & Details";
+
+export type GalleryImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  group: GalleryGroup;
+};
+
+/** Côte Rôtie's own photographs from its Google listing. */
+export const galleryImages: GalleryImage[] = [
+  { src: "/images/terrace-day.jpg", alt: "Côte Rôtie garden terrace with white chairs and marble tables", caption: "The garden terrace", group: "Terrace" },
+  { src: "/images/terrace-night.jpg", alt: "Côte Rôtie terrace at night with fairy lights", caption: "Terrace evenings", group: "Terrace" },
+  { src: "/images/terrace-seating.jpg", alt: "Outdoor terrace seating at Côte Rôtie", caption: "Outdoor seating", group: "Terrace" },
+  { src: "/images/brick-lantern.jpg", alt: "Brick wall with lantern and plants at Côte Rôtie", caption: "The brick wall corner", group: "Terrace" },
+  { src: "/images/interior-bicycle.jpg", alt: "Côte Rôtie interior counter with bicycle on the wall", caption: "Inside the bistro", group: "Interior" },
+  { src: "/images/interior-counter.jpg", alt: "Interior counter and hanging bicycle decor at Côte Rôtie", caption: "The counter", group: "Interior" },
+  { src: "/images/banquet.jpg", alt: "Long banquet table with string lights at Côte Rôtie", caption: "For larger tables", group: "Interior" },
+  { src: "/images/interior-chairs.jpg", alt: "Cafe seating inside Côte Rôtie", caption: "Cafe seating", group: "Interior" },
+  { src: "/images/steak-plate.jpg", alt: "Grilled plate served at Côte Rôtie", caption: "From the grill", group: "Food" },
+  { src: "/images/shrimp-pasta.jpg", alt: "Shrimp pasta bowl at Côte Rôtie", caption: "Shrimp pasta", group: "Food" },
+  { src: "/images/pizza.jpg", alt: "Mushroom cheese pizza at Côte Rôtie", caption: "Pizza, made to order", group: "Food" },
+  { src: "/images/fish-chips.jpg", alt: "Fish and chips at Côte Rôtie", caption: "Fish & chips", group: "Food" },
+  { src: "/images/tacos.jpg", alt: "Beef tacos at Côte Rôtie", caption: "Tacos", group: "Food" },
+  { src: "/images/french-burger.jpg", alt: "CR French Burger at Côte Rôtie", caption: "CR French Burger", group: "Food" },
+  { src: "/images/grilled-rice.jpg", alt: "Grilled dish with rice and salad at Côte Rôtie", caption: "Grilled, with rice & salad", group: "Food" },
+  { src: "/images/salad.jpg", alt: "Fresh salad at Côte Rôtie", caption: "Fresh salads", group: "Food" },
+  { src: "/images/french-toast.jpg", alt: "Brioche French toast at Côte Rôtie", caption: "Brioche French toast", group: "Brunch & Details" },
+  { src: "/images/brunch-coffee.jpg", alt: "Brunch plate with coffee at Côte Rôtie", caption: "Weekend brunch", group: "Brunch & Details" },
+  { src: "/images/napkin.jpg", alt: "CR branded napkin and table setting at Côte Rôtie", caption: "At the table", group: "Brunch & Details" },
+  { src: "/images/menu-page.jpg", alt: "Côte Rôtie printed lunch menu", caption: "The lunch menu", group: "Brunch & Details" },
 ];
+
+export const galleryGroups: GalleryGroup[] = ["Terrace", "Interior", "Food", "Brunch & Details"];

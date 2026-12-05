@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { galleryImages } from "@/lib/site";
+import { galleryGroups, galleryImages } from "@/lib/site";
 
 export default function GalleryGrid() {
   const [selected, setSelected] = useState<number | null>(null);
@@ -31,25 +31,33 @@ export default function GalleryGrid() {
 
   return (
     <>
-      <div className="gallery-grid">
-        {galleryImages.map((img, i) => (
-          <button
-            key={img.src + img.caption}
-            className="gallery-item"
-            onClick={() => setSelected(i)}
-            aria-label={`View photo: ${img.caption}`}
-          >
-            <Image
-              src={img.src}
-              alt={img.alt}
-              width={1200}
-              height={800}
-              loading="lazy"
-            />
-            <figcaption>{img.caption}</figcaption>
-          </button>
-        ))}
-      </div>
+      {galleryGroups.map((group) => (
+        <div key={group} className="gallery-group">
+          <h2 className="gallery-group-title">{group}</h2>
+          <div className="gallery-grid">
+            {galleryImages
+              .map((img, i) => ({ img, i }))
+              .filter(({ img }) => img.group === group)
+              .map(({ img, i }) => (
+                <button
+                  key={img.src + img.caption}
+                  className="gallery-item"
+                  onClick={() => setSelected(i)}
+                  aria-label={`View photo: ${img.caption}`}
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                  />
+                  <figcaption>{img.caption}</figcaption>
+                </button>
+              ))}
+          </div>
+        </div>
+      ))}
 
       {selected !== null && (
         <div className="lightbox" role="dialog" aria-modal="true" aria-label={galleryImages[selected].caption} onClick={close}>
@@ -63,10 +71,10 @@ export default function GalleryGrid() {
               src={galleryImages[selected].src}
               alt={galleryImages[selected].alt}
               width={1600}
-              height={1067}
+              height={1200}
             />
             <p className="lightbox-caption">
-              {galleryImages[selected].caption} — illustrative sample imagery
+              {galleryImages[selected].caption}
               {" · "}
               <a href={galleryImages[selected].src} target="_blank" rel="noreferrer" className="lightbox-full-link">
                 View full image ↗

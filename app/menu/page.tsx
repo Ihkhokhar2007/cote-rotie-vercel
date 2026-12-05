@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import MenuFilter from "@/components/MenuFilter";
 import { PhoneIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Menu — Steak Frites, Pasta, Brunch & Desserts",
+  title: "Menu — Starters, Mains, Pasta, Brunch & Coffee",
   description:
-    "Côte Rôtie menu — steak frites, prawn linguine, French burgers, pizza, pasta, brunch and desserts in Clifton, Karachi. Indicative prices.",
+    "The Côte Rôtie menu in Clifton, Karachi — starters, salads, sandwiches, tartines, mains, pasta, sides, beverages, coffee & tea, juices and artisanal breads.",
   alternates: { canonical: "/menu" },
   openGraph: {
     title: "Menu | Côte Rôtie Karachi",
-    description: "Steak frites, prawn linguine, brunch, pizza, pasta and desserts at Côte Rôtie, Clifton Karachi.",
+    description: "Starters, mains, pasta, sandwiches, brunch and coffee at Côte Rôtie, Clifton Karachi.",
     url: "/menu",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie menu, Clifton Karachi" }],
   },
@@ -19,50 +20,101 @@ export const metadata: Metadata = {
 export default function MenuPage() {
   return (
     <>
+      {/* 1 — Hero */}
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Menu</p>
           <h1>French classics &amp; global favourites</h1>
           <p>
-            From all-day breakfast and weekend brunch to mains, pizza, pasta, and desserts —
-            cooked to order in Clifton. Prices are indicative; please confirm when you book.
+            Starters, salads, sandwiches, tartines, mains, pasta and sides — plus beverages,
+            coffee &amp; tea, juices and shakes, and artisanal breads to take away. Served daily
+            in Clifton from 12:00 PM.
           </p>
         </div>
       </section>
-      <section className="section reveal-scroll">
+
+      {/* 2 — Intro + brunch */}
+      <section className="section reveal-scroll" style={{ paddingBottom: 24 }}>
+        <div className="container grid-2">
+          <div>
+            <p className="eyebrow">All Day Dining</p>
+            <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Brunch, lunch, and evenings on the terrace</h2>
+            <p className="muted" style={{ marginBottom: 14 }}>
+              Weekend brunch brings brioche French toast, the French omelette with Gruyère,
+              fresh juices and coffee. Through the day: baked feta with chili &amp; honey,
+              sticky mango prawns, steak Montreal, crispy sea bass, shrimp scampi linguine,
+              and the CR French Burger.
+            </p>
+            <p className="muted">
+              Dine-in and outdoor terrace seating are available, with curbside pickup listed
+              on Google. Artisanal breads — baguettes, focaccia, ciabatta and advance-order
+              loaves — are available for takeaway.
+            </p>
+          </div>
+          <div className="img-frame">
+            <Image
+              src="/images/menu-page.jpg"
+              alt="Côte Rôtie printed lunch menu"
+              width={1200}
+              height={1600}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 3 — Full menu */}
+      <section className="section reveal-scroll" style={{ paddingTop: 24 }}>
         <div className="container">
-          <div className="grid-2" style={{ marginBottom: 10 }}>
-            <div>
-              <p className="eyebrow">All Day Dining</p>
-              <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Brunch, lunch, and evenings on the terrace</h2>
-              <p className="muted">
-                Start with weekend brunch — French toast, omelettes, cappuccino, and fried chicken
-                &amp; waffles — then move into all-day mains: steak frites, charred prawn, grilled
-                chicken with mushroom sauce, and the CR French Burger. Pizza and pasta, including
-                prawn linguine and wild mushroom linguine, are made to order.
-              </p>
-            </div>
-            <div>
-              <p className="eyebrow">Good to Know</p>
-              <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Dine in, pick up, or take away</h2>
-              <p className="muted">
-                Dine-in and outdoor terrace seating are available, with curbside pickup and
-                no-contact delivery options listed on Google. For the full menu of the day —
-                including beverages and seasonal specials — call us at {site.phoneDisplay}.
-              </p>
-            </div>
+          <div className="center" style={{ marginBottom: 8 }}>
+            <p className="eyebrow">The Menu</p>
+            <h2 style={{ fontSize: "2rem" }}>Explore every course</h2>
+            <div className="rule" />
           </div>
           <MenuFilter />
-          <div className="center" style={{ marginTop: 40 }}>
-            <p className="lead" style={{ marginBottom: 18 }}>Hungry? Reserve first — tables fill quickly on weekends.</p>
-            <div className="hero-actions" style={{ justifyContent: "center" }}>
-              <a className="btn btn-primary" href={site.phoneHref}>
-                <PhoneIcon size={16} /> Call to Reserve
-              </a>
-              <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
-                Message on WhatsApp
-              </a>
-            </div>
+        </div>
+      </section>
+
+      {/* 4 — Signatures strip */}
+      <section className="section-tight reveal-scroll signatures-band">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 32 }}>
+            <p className="eyebrow">Signatures</p>
+            <h2 style={{ fontSize: "2rem" }}>Plates to start with</h2>
+            <div className="rule" />
+          </div>
+          <div className="grid-3">
+            {[
+              { src: "/images/french-burger.jpg", alt: "CR French Burger at Côte Rôtie", caption: "CR French Burger — Rs 4,500" },
+              { src: "/images/fish-chips.jpg", alt: "Fish and chips at Côte Rôtie", caption: "Fish & Chips — Rs 2,950" },
+              { src: "/images/steak-plate.jpg", alt: "Grilled plate at Côte Rôtie", caption: "Steak Montreal — Rs 4,350" },
+            ].map((img) => (
+              <figure className="signature" key={img.src}>
+                <div className="signature-img">
+                  <Image src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" />
+                </div>
+                <figcaption className="muted" style={{ marginTop: 10, fontSize: "0.92rem" }}>{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5 — Reserve CTA */}
+      <section className="section reveal-scroll">
+        <div className="container center">
+          <p className="eyebrow">Reservations</p>
+          <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Hungry? Reserve first.</h2>
+          <p className="lead" style={{ marginBottom: 22 }}>
+            Tables fill quickly on weekends — call us to book your table on the terrace.
+          </p>
+          <div className="hero-actions" style={{ justifyContent: "center" }}>
+            <a className="btn btn-primary" href={site.phoneHref}>
+              <PhoneIcon size={16} /> Call to Reserve
+            </a>
+            <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
+              Message on WhatsApp
+            </a>
           </div>
         </div>
       </section>

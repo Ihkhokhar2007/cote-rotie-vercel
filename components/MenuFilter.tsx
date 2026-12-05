@@ -73,8 +73,9 @@ export default function MenuFilter() {
       )}
 
       <div className="note-box">
-        Prices shown are indicative demo prices and may change. Please confirm the current menu and prices
-        when you call or message us. Full menu, including brunch and beverages, is available at the restaurant.
+        All prices exclusive of SST. A service charge of 10% applies on groups of 4 people
+        and over. Seasonal menus and daily specials are available at the restaurant —
+        call us for today&apos;s selection.
       </div>
     </div>
   );

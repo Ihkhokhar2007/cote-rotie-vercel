@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import GalleryGrid from "@/components/GalleryGrid";
+import { PhoneIcon } from "@/components/SocialIcons";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Gallery — Terrace & Bistro Moments",
+  title: "Gallery — Terrace, Interior & Plates",
   description:
-    "Step onto the Côte Rôtie terrace in Clifton, Karachi — garden seating, warm evening lights, and signature French bistro dishes.",
+    "Step onto the Côte Rôtie terrace in Clifton, Karachi — garden seating, warm evening lights, the bistro interior, and signature French bistro dishes.",
   alternates: { canonical: "/gallery" },
   openGraph: {
     title: "Gallery | Côte Rôtie Karachi",
@@ -22,18 +24,24 @@ export default function GalleryPage() {
           <p className="eyebrow">Gallery</p>
           <h1>The terrace, the table, the evening light</h1>
           <p>
-            A glimpse of the Côte Rôtie mood — leafy outdoor seating, marble tables, and
-            plates made for lingering. Tap any photo to view it larger.
+            The Côte Rôtie mood — leafy outdoor seating, marble tables, the bicycle on the
+            interior wall, and plates made for lingering. Tap any photo to view it larger.
           </p>
         </div>
       </section>
       <section className="section reveal-scroll">
         <div className="container">
           <GalleryGrid />
-          <div className="note-box">
-            Photos on this demo are illustrative sample imagery chosen to match the restaurant&apos;s
-            terrace and bistro style. They will be replaced with Côte Rôtie&apos;s own photography
-            on the live website.
+          <div className="center" style={{ marginTop: 48 }}>
+            <p className="lead" style={{ marginBottom: 18 }}>See it in person this week.</p>
+            <div className="hero-actions" style={{ justifyContent: "center" }}>
+              <a className="btn btn-primary" href={site.phoneHref}>
+                <PhoneIcon size={16} /> Call to Reserve
+              </a>
+              <a className="btn btn-outline" href={site.mapsUrl} target="_blank" rel="noreferrer">
+                Get Directions
+              </a>
+            </div>
           </div>
         </div>
       </section>

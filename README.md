@@ -9,7 +9,7 @@ Scope: Website + Call/WhatsApp only. No booking system. No Foodpanda claim.
 |---|---|
 | `/` | Home — hero, story, signatures, seasonal menus & screenings, reservation CTA |
 | `/menu` | Menu with search + category filters (data in `lib/menu.ts`) |
-| `/gallery` | Photo grid + lightbox (illustrative sample imagery) |
+| `/gallery` | Grouped photo grid + lightbox (Côte Rôtie's own Google listing photos) |
 | `/reviews` | Real 4.3 rating, 2,316 reviews, breakdown, what guests mention |
 | `/visit` | Address, hours, directions, Call / WhatsApp |
 
@@ -19,9 +19,20 @@ Scope: Website + Call/WhatsApp only. No booking system. No Foodpanda claim.
 - **Phone, hours, address, social + Google links:** edit `lib/site.ts`.
 - **Photos:** self-hosted JPGs in `public/images/` — replace the files with the restaurant's own photos (same filenames) after they agree.
 
-> Prices in this demo are **indicative** (third-party listing). Confirm final prices with the restaurant before going live.
+> Menu prices are transcribed from Côte Rôtie's printed menu (Lunch menu dated 29th December 2025 + Beverages page) photographed on their Google listing. Still confirm with the restaurant before paid go-live, as menus change.
 > WhatsApp availability on +92 316 2882880 is **unverified** — the restaurant takes reservations by phone (per their Instagram bio), so Call is the primary CTA. Confirm WhatsApp at pitch time.
-> Gallery photos are **illustrative sample imagery** — replace with real Côte Rôtie photos on the live site.
+> Gallery photos are Côte Rôtie's own photos from its Google Business Profile / Maps listing (terrace, interior, food, brunch, printed menu). Swap in higher-resolution originals from the restaurant after they agree.
+
+## v5 (2026-12-05) — Faizan's direct guide
+
+- **Real photos only:** all 20 site photos are Côte Rôtie's own Google listing photos, self-hosted JPG in `public/images/` (terrace-day/night, interior-bicycle/counter, banquet, brick-lantern, steak-plate, shrimp-pasta, pizza, fish-chips, tacos, french-burger, grilled-rice, salad, french-toast, brunch-coffee, napkin, menu-page). Old stock images deleted. No AVIF (`unoptimized: true`), right-click opens the .jpg.
+- **Real menu + prices:** `lib/menu.ts` transcribed from the restaurant's printed menu photos (Lunch 29 Dec 2025 + Beverages). Categories: Starters, Salads, Sandwiches, Tartines, Mains, Pasta, Sides, Beverages, Coffee & Tea, Juices & Shakes, Breads. Menu note now quotes their printed footer (prices exclusive of SST, 10% service charge on groups of 4+).
+- **Brand fonts:** Playfair Display headings + **Montserrat** body/nav/kickers (spaced uppercase like the logo text), self-hosted in `app/fonts/`. Swap fonts by replacing files + the two `localFont` blocks in `app/layout.tsx`; CSS only uses `--font-display` / `--font-body`. (Faizan may name 2–3 preferred fonts later.)
+- **Theme from logo artwork:** white, logo red `#c1272d`, charcoal/black, grey. Header white + red `logo.png`; footer black/charcoal with logo on a white card (cleanly visible).
+- **Email icon only:** no email address text anywhere visible. Footer left = contact icons (Call, Email, Map), footer right (Contact column) = social icons (Instagram, Facebook, WhatsApp). Email stays in schema JSON-LD only.
+- **Sections 5–8 per page:** Home has 8 (Hero, Who We Are, Signatures, Weekend Brunch, Seasonal & Screenings, Gallery preview, Reviews summary, Visit/Reserve). Menu 5, Gallery grouped (Terrace/Interior/Food/Brunch & Details), Reviews 5, Visit 5+.
+- **No demo/sample/indicative/illustrative text** anywhere on the visible site.
+- **Re-upload v5:** upload ALL contents of `cote-rotie-vercel-FLAT-v5-2026-12-05.zip` to repo **Ihkhokhar2007/cote-rotie-vercel** replacing files (delete old stock images in `public/images/` in the repo — hero.jpg, terrace.jpg, evening.jpg, steak-frites.jpg, prawn-linguine.jpg, brunch.jpg, dessert.jpg — and `app/fonts/inter-var.woff2`). Vercel auto-deploys. Hard-refresh for new favicon/images.
 
 ## v4 redesign (2026-12-05) — after Faizan rejected v3 as AI-generic
 

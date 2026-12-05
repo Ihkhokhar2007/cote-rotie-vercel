@@ -65,7 +65,7 @@ export default function VisitPage() {
             </div>
             <div className="info-item">
               <strong>Email</strong>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
+              <a href={site.emailHref}>Email Us</a>
             </div>
             <div className="info-item">
               <strong>Follow</strong>

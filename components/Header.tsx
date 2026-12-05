@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 const links = [
   { href: "/", label: "Home" },
@@ -43,6 +43,7 @@ export default function Header() {
             <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={16} /></a>
             <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon size={16} /></a>
             <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={16} /></a>
+            <a href={site.emailHref} aria-label="Email us"><MailIcon size={16} /></a>
             <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={16} /></a>
           </span>
         </div>

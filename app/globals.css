@@ -1,5 +1,7 @@
-/* Côte Rôtie v4 — editorial redesign matched to the restaurant's branding:
-   white/cream, deep logo red, charcoal, thin gold rules, letterspaced kickers.
+/* Côte Rôtie v5 — brand theme from the logo artwork: white, logo red,
+   charcoal/black, grey; Playfair Display headings + Montserrat body/nav
+   with spaced uppercase kickers echoing the logo text.
+   Fonts swap via --font-display / --font-body (see app/layout.tsx).
    No hover lift/translate effects anywhere — color transitions only. */
 
 :root {
@@ -23,7 +25,7 @@ body {
   margin: 0;
   background: var(--white);
   color: var(--ink);
-  font-family: var(--font-body), "Inter", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-body), "Montserrat", "Helvetica Neue", Arial, sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -300,12 +302,14 @@ p { margin: 0; }
 .footer-logo-card { display: inline-block; background: #fff; padding: 14px 18px 10px; line-height: 1.2; text-align: center; }
 .footer-logo-img { height: 52px; width: auto; margin: 0 auto; }
 .footer-logo-name { display: block; margin-top: 6px; font-size: 0.62rem; letter-spacing: 0.34em; color: #8a8a8a; font-weight: 600; }
-.footer-social { display: flex; gap: 10px; margin-top: 18px; }
-.footer-social a {
+.footer-social, .footer-icon-row { display: flex; gap: 10px; margin-top: 18px; }
+.footer-social a, .footer-icon-row a {
   width: 40px; height: 40px; border-radius: 50%; border: 1px solid #4a4438; display: grid; place-items: center;
   color: #e3d8c0; transition: background-color .2s ease, border-color .2s ease, color .2s ease;
 }
-.footer-social a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.footer-social a:hover, .footer-icon-row a:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.gallery-group { margin-bottom: 44px; }
+.gallery-group-title { font-size: 1.7rem; margin-bottom: 18px; }
 .footer-hours { display: grid; gap: 7px; }
 .footer-hours p { display: flex; justify-content: space-between; gap: 14px; font-size: 0.88rem; }
 .footer-hours p span:first-child { color: #e3d8c0; font-weight: 600; }

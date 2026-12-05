@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
-import { FacebookIcon, InstagramIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 export default function Footer() {
   return (
@@ -15,12 +15,10 @@ export default function Footer() {
             </Link>
             <p style={{ marginTop: 16 }}>{site.tagline}</p>
             <p style={{ marginTop: 10 }}>{site.address}</p>
-            <div className="footer-social" aria-label="Social links">
-              <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon size={18} /></a>
-              <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={18} /></a>
-              <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon size={18} /></a>
-              <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={18} /></a>
-              <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={18} /></a>
+            <div className="footer-icon-row" aria-label="Contact">
+              <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`} title="Call us"><PhoneIcon size={18} /></a>
+              <a href={site.emailHref} aria-label="Email us" title="Email us"><MailIcon size={18} /></a>
+              <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps" title="Get directions"><MapPinIcon size={18} /></a>
             </div>
           </div>
           <div>
@@ -37,11 +35,14 @@ export default function Footer() {
             <h3>Contact</h3>
             <div className="footer-links">
               <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a href={site.instagram} target="_blank" rel="noreferrer">Instagram {site.instagramHandle}</a>
-              <a href={site.facebook} target="_blank" rel="noreferrer">Facebook</a>
+              <a href={site.emailHref}>Email Us</a>
               <a href={site.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
               <a href={site.googleProfile} target="_blank" rel="noreferrer">Google Profile &amp; Reviews</a>
+            </div>
+            <div className="footer-icon-row" aria-label="Social media">
+              <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram" title="Instagram"><InstagramIcon size={18} /></a>
+              <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook" title="Facebook"><FacebookIcon size={18} /></a>
+              <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp" title="WhatsApp"><WhatsAppIcon size={18} /></a>
             </div>
           </div>
           <div>
@@ -54,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© Côte Rôtie, Clifton Karachi. Demo / sample website prepared for pitch — prices indicative, gallery imagery illustrative.</span>
+          <span>© Côte Rôtie, Clifton Karachi. All rights reserved.</span>
           <span>{site.motto}</span>
         </div>
       </div>

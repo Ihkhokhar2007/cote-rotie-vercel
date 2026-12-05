@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PhoneIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 
@@ -51,8 +52,9 @@ export default function ReviewsPage() {
           <p className="eyebrow">Reviews</p>
           <h1>What Karachi says about Côte Rôtie</h1>
           <p>
-            The real numbers from Google — {site.rating} from {site.reviewCount.toLocaleString()} reviews.
-            No copied reviews and no invented quotes; read them in full on our Google profile.
+            Rated {site.rating} from {site.reviewCount.toLocaleString()} Google reviews — here is
+            the breakdown, and what guests mention most. Read every review in full on our
+            Google profile.
           </p>
         </div>
       </section>
@@ -114,6 +116,26 @@ export default function ReviewsPage() {
                 <h3>{t.title}</h3>
                 <p>{t.text}</p>
               </article>
+            ))}
+          </div>
+
+          <div className="center" style={{ margin: "48px 0 26px" }}>
+            <p className="eyebrow">From the Terrace</p>
+            <h2 style={{ fontSize: "2rem" }}>Moments guests share</h2>
+            <div className="rule" />
+          </div>
+          <div className="grid-3">
+            {[
+              { src: "/images/terrace-night.jpg", alt: "Côte Rôtie terrace at night with fairy lights", caption: "Evenings under the lights" },
+              { src: "/images/shrimp-pasta.jpg", alt: "Shrimp pasta bowl at Côte Rôtie", caption: "Pasta, made to order" },
+              { src: "/images/brunch-coffee.jpg", alt: "Brunch plate with coffee at Côte Rôtie", caption: "Weekend brunch" },
+            ].map((img) => (
+              <figure className="signature" key={img.src}>
+                <div className="signature-img">
+                  <Image src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" />
+                </div>
+                <figcaption className="muted" style={{ marginTop: 10, fontSize: "0.92rem" }}>{img.caption}</figcaption>
+              </figure>
             ))}
           </div>
 
