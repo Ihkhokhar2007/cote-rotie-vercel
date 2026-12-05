@@ -33,14 +33,22 @@ export function restaurantSchema() {
     email: site.email,
     servesCuisine: ["French", "European", "Continental"],
     priceRange: "$$",
-    acceptsReservations: site.whatsappHref,
+    // The restaurant takes reservations by phone (per their Instagram bio).
+    acceptsReservations: true,
     menu: `${siteUrl}/menu`,
     image: `${siteUrl}/og-image.jpg`,
-    logo: `${siteUrl}/logo-full.png`,
+    logo: `${siteUrl}/logo.png`,
+    hasMap: site.mapsUrl,
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 24.8333201,
+      longitude: 67.0362212,
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "Alliance Francaise, Plot/St-1, Block 8, Kehkashan",
       addressLocality: "Clifton, Karachi",
+      postalCode: "75600",
       addressCountry: "PK",
     },
     openingHoursSpecification: site.hours.map((h) => {
@@ -57,6 +65,6 @@ export function restaurantSchema() {
       ratingValue: site.rating,
       reviewCount: site.reviewCount,
     },
-    sameAs: [site.instagram, site.facebook, site.mapsSearch],
+    sameAs: [site.instagram, site.facebook, site.mapsUrl, site.googleProfile],
   };
 }

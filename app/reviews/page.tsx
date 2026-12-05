@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import ReviewsCarousel from "@/components/ReviewsCarousel";
+import { PhoneIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Reviews — 4.3 from 2,316 Google Reviews",
   description:
-    "Côte Rôtie Clifton is rated 4.3 from 2,316 Google reviews. Guests praise the terrace ambiance, French food, and attentive service.",
+    "Côte Rôtie Clifton is rated 4.3 from 2,316 Google reviews. See the rating breakdown and what guests mention most.",
   alternates: { canonical: "/reviews" },
   openGraph: {
     title: "Reviews | Côte Rôtie Karachi",
-    description: "Rated 4.3 from 2,316 Google reviews — terrace ambiance, French flavours, warm service.",
+    description: "Rated 4.3 from 2,316 Google reviews — see the breakdown and what guests mention.",
     url: "/reviews",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Guest reviews for Côte Rôtie, Clifton Karachi" }],
   },
@@ -17,20 +17,20 @@ export const metadata: Metadata = {
 
 const themes = [
   {
-    title: "A terrace people love",
-    text: "Guests return again and again for the cosy, leafy outdoor setting — relaxed for long lunches, family gatherings, and evenings with friends.",
+    title: "The terrace setting",
+    text: "The leafy outdoor terrace is the most mentioned part of the experience — guests describe it as cosy and relaxed for long lunches, family gatherings, and evenings with friends.",
   },
   {
-    title: "French flavours, done well",
-    text: "Linguine, prawns, burgers, and fine-dining mains earn the most praise, with flavours that feel considered rather than rushed.",
+    title: "French flavours",
+    text: "Linguine, prawns, burgers, and the bistro mains come up often in guest feedback, along with the weekend brunch.",
   },
   {
-    title: "Warm, attentive service",
-    text: "Staff are described as friendly and accommodating — birthdays, dietary requests, and larger groups are handled with care.",
+    title: "Service",
+    text: "Staff are described as friendly and accommodating, including for birthdays, dietary requests, and larger groups.",
   },
   {
-    title: "A premium Clifton experience",
-    text: "Positioned as a premium bistro, Côte Rôtie is chosen for occasions where the setting matters as much as the plate.",
+    title: "Occasions",
+    text: "As a premium Clifton bistro, it is frequently chosen for occasions where the setting matters as much as the plate.",
   },
 ];
 
@@ -50,7 +50,10 @@ export default function ReviewsPage() {
         <div className="container">
           <p className="eyebrow">Reviews</p>
           <h1>What Karachi says about Côte Rôtie</h1>
-          <p>Summarized from guest feedback on Google — no copied reviews, just the themes that come up most.</p>
+          <p>
+            The real numbers from Google — {site.rating} from {site.reviewCount.toLocaleString()} reviews.
+            No copied reviews and no invented quotes; read them in full on our Google profile.
+          </p>
         </div>
       </section>
       <section className="section reveal-scroll">
@@ -63,7 +66,7 @@ export default function ReviewsPage() {
 
           <div className="grid-2" style={{ alignItems: "stretch", gap: 26, marginBottom: 26 }}>
             <article className="theme-card">
-              <h3>How guests rate us</h3>
+              <h3>Rating breakdown</h3>
               <p style={{ marginBottom: 16 }}>From {total.toLocaleString()} Google reviews:</p>
               <div className="rating-bars">
                 {breakdown.map((b) => (
@@ -76,24 +79,54 @@ export default function ReviewsPage() {
                   </div>
                 ))}
               </div>
-              <p style={{ marginTop: 14 }}>Most guests rate Côte Rôtie four stars or above, with the terrace setting and French flavours mentioned most often.</p>
+              <p style={{ marginTop: 14 }}>
+                {(1311 + 599).toLocaleString()} of {total.toLocaleString()} guests rate Côte Rôtie
+                four stars or above.
+              </p>
             </article>
             <article className="theme-card">
-              <h3>Good for</h3>
-              <p>Family lunches, group dinners, birthdays, and slow weekend brunch on the terrace. Wheelchair-accessible seating, outdoor seating, and free street parking nearby.</p>
-              <p style={{ marginTop: 12 }}>
-                <a href={site.mapsSearch} target="_blank" rel="noreferrer" className="text-link">Read reviews on Google Maps ↗</a>
+              <h3>Read &amp; write reviews</h3>
+              <p>
+                Every review lives on our Google Business Profile — read what guests say in
+                their own words, see photos, and leave your own review after your visit.
+              </p>
+              <p style={{ marginTop: 14 }}>
+                <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
+                  Open our Google profile ↗
+                </a>
+              </p>
+              <p style={{ marginTop: 10 }}>
+                <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="text-link">
+                  Find us on Google Maps ↗
+                </a>
               </p>
             </article>
           </div>
 
-          <ReviewsCarousel themes={themes} />
+          <div className="center" style={{ margin: "44px 0 26px" }}>
+            <p className="eyebrow">In Guests&apos; Words, Summarized</p>
+            <h2 style={{ fontSize: "2rem" }}>What guests mention</h2>
+            <div className="rule" />
+          </div>
+          <div className="grid-2 themes-grid">
+            {themes.map((t) => (
+              <article className="theme-card" key={t.title}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+              </article>
+            ))}
+          </div>
 
-          <div className="center" style={{ marginTop: 44 }}>
+          <div className="center" style={{ marginTop: 48 }}>
             <p className="lead" style={{ marginBottom: 18 }}>Experience it yourself this week.</p>
-            <a className="btn btn-primary" href={site.whatsappHref} target="_blank" rel="noreferrer">
-              Book on WhatsApp
-            </a>
+            <div className="hero-actions" style={{ justifyContent: "center" }}>
+              <a className="btn btn-primary" href={site.phoneHref}>
+                <PhoneIcon size={16} /> Call to Reserve
+              </a>
+              <a className="btn btn-outline" href={site.googleProfile} target="_blank" rel="noreferrer">
+                Read Reviews on Google
+              </a>
+            </div>
           </div>
         </div>
       </section>

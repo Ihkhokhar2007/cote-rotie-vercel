@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { site } from "@/lib/site";
 
 const TIMES = [
   "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
@@ -81,11 +82,17 @@ export default function ReservationHelper({ compact = false }: { compact?: boole
           </label>
         )}
       </div>
-      <a className="btn btn-primary reserve-btn" href={href} target="_blank" rel="noreferrer">
-        Send Reservation on WhatsApp
-      </a>
+      <div className="reserve-actions">
+        <a className="btn btn-primary" href={site.phoneHref}>
+          Call to Reserve — {site.phoneDisplay}
+        </a>
+        <a className="btn btn-outline" href={href} target="_blank" rel="noreferrer">
+          Send Details on WhatsApp
+        </a>
+      </div>
       <p className="reserve-note">
-        This opens WhatsApp with your details ready to send — no account, no form. The restaurant confirms directly.
+        Reservations are taken by phone. Prefer messaging? The WhatsApp button prepares your
+        details to send — the restaurant confirms directly.
       </p>
     </div>
   );

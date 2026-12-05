@@ -10,16 +10,17 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <Link href="/" className="footer-logo-card" aria-label="Côte Rôtie home">
-              <Image src="/logo-full.png" alt="Côte Rôtie logo" width={180} height={134} className="logo-img" />
+              <Image src="/logo.png" alt="Côte Rôtie logo" width={840} height={494} className="footer-logo-img" />
+              <span className="footer-logo-name">C Ô T E&nbsp;&nbsp;R Ô T I E</span>
             </Link>
-            <p style={{ marginTop: 14 }}>{site.tagline}</p>
+            <p style={{ marginTop: 16 }}>{site.tagline}</p>
             <p style={{ marginTop: 10 }}>{site.address}</p>
             <div className="footer-social" aria-label="Social links">
-              <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon /></a>
-              <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon /></a>
-              <a href={site.mapsSearch} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon /></a>
-              <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon /></a>
-              <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><WhatsAppIcon /></a>
+              <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon size={18} /></a>
+              <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={18} /></a>
+              <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon size={18} /></a>
+              <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={18} /></a>
+              <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={18} /></a>
             </div>
           </div>
           <div>
@@ -35,11 +36,20 @@ export default function Footer() {
           <div>
             <h3>Contact</h3>
             <div className="footer-links">
-              <a href={site.phoneHref}>{site.phoneDisplay}</a>
+              <a href={site.phoneHref}>Call {site.phoneDisplay}</a>
               <a href={`mailto:${site.email}`}>{site.email}</a>
               <a href={site.instagram} target="_blank" rel="noreferrer">Instagram {site.instagramHandle}</a>
               <a href={site.facebook} target="_blank" rel="noreferrer">Facebook</a>
-              <a href={site.mapsSearch} target="_blank" rel="noreferrer">Get Directions</a>
+              <a href={site.mapsUrl} target="_blank" rel="noreferrer">Get Directions</a>
+              <a href={site.googleProfile} target="_blank" rel="noreferrer">Google Profile &amp; Reviews</a>
+            </div>
+          </div>
+          <div>
+            <h3>Opening Hours</h3>
+            <div className="footer-hours">
+              {site.hours.map((h) => (
+                <p key={h.day}><span>{h.day}</span><span>{h.time}</span></p>
+              ))}
             </div>
           </div>
         </div>

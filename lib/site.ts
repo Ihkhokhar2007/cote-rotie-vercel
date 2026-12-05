@@ -13,8 +13,9 @@ export const site = {
   instagram: "https://www.instagram.com/coterotiekhi/",
   instagramHandle: "@coterotiekhi",
   facebook: "https://www.facebook.com/coterotiekhi",
-  mapsSearch:
-    "https://www.google.com/maps/search/?api=1&query=C%C3%B4te+R%C3%B4tie+Clifton+Karachi",
+  // Exact links provided by Faizan (2026-12-05) — use these, never search URLs.
+  mapsUrl: "https://maps.app.goo.gl/rjENZim2C9j1Zfp6A",
+  googleProfile: "https://share.google/KQYKjp1yQm1ntiz4M",
   hours: [
     { day: "Monday", time: "12:00 PM – 11:30 PM" },
     { day: "Tuesday", time: "12:00 PM – 11:30 PM" },
@@ -24,48 +25,47 @@ export const site = {
     { day: "Saturday", time: "11:30 AM – 12:00 AM" },
     { day: "Sunday", time: "11:30 AM – 11:30 PM" },
   ],
-  heroImage:
-    "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80",
+  heroImage: "/images/hero.jpg",
 };
 
 export const galleryImages = [
   {
-    src: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/hero.jpg",
     alt: "Elegant bistro dining room with warm lighting",
     caption: "The dining room",
   },
   {
-    src: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/terrace.jpg",
+    alt: "Outdoor garden terrace with greenery and string lights",
+    caption: "The terrace",
+  },
+  {
+    src: "/images/evening.jpg",
     alt: "Fine dining table setting in a restaurant",
     caption: "Evening at the bistro",
   },
   {
-    src: "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1200&q=80",
-    alt: "Fresh pasta dish served in a bowl",
-    caption: "Pasta, made to order",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/steak-frites.jpg",
     alt: "Grilled steak with sides on a plate",
     caption: "Steak frites",
   },
   {
-    src: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/prawn-linguine.jpg",
+    alt: "Fresh pasta dish served in a bowl",
+    caption: "Pasta, made to order",
+  },
+  {
+    src: "/images/pizza.jpg",
     alt: "Wood-fired style pizza on a table",
     caption: "Pizza & sharing plates",
   },
   {
-    src: "https://images.unsplash.com/photo-1466978913421-501180b1ec31?auto=format&fit=crop&w=1200&q=80",
-    alt: "Outdoor terrace dining with greenery",
-    caption: "The terrace",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/brunch.jpg",
     alt: "Brunch plate with eggs and coffee",
     caption: "Weekend brunch",
   },
   {
-    src: "https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=1200&q=80",
+    src: "/images/dessert.jpg",
     alt: "Chocolate dessert served in a glass",
     caption: "Desserts",
   },

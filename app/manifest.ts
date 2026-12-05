@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Côte Rôtie — French Bistro, Clifton Karachi",
     short_name: "Côte Rôtie",
     description:
-      "Modern French bistro in Clifton, Karachi. Terrace dining, weekend brunch, WhatsApp reservations.",
+      "Modern French bistro in Clifton, Karachi. Terrace dining, weekend brunch. Call to reserve.",
     start_url: "/",
     display: "standalone",
     background_color: "#faf6ef",

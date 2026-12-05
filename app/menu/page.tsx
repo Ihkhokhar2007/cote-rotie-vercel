@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import MenuFilter from "@/components/MenuFilter";
+import { PhoneIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -47,16 +48,21 @@ export default function MenuPage() {
               <p className="muted">
                 Dine-in and outdoor terrace seating are available, with curbside pickup and
                 no-contact delivery options listed on Google. For the full menu of the day —
-                including beverages and seasonal specials — call us or message on WhatsApp.
+                including beverages and seasonal specials — call us at {site.phoneDisplay}.
               </p>
             </div>
           </div>
           <MenuFilter />
           <div className="center" style={{ marginTop: 40 }}>
             <p className="lead" style={{ marginBottom: 18 }}>Hungry? Reserve first — tables fill quickly on weekends.</p>
-            <a className="btn btn-primary" href={site.whatsappHref} target="_blank" rel="noreferrer">
-              Book on WhatsApp
-            </a>
+            <div className="hero-actions" style={{ justifyContent: "center" }}>
+              <a className="btn btn-primary" href={site.phoneHref}>
+                <PhoneIcon size={16} /> Call to Reserve
+              </a>
+              <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
+                Message on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>

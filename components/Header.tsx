@@ -36,21 +36,21 @@ export default function Header() {
       <div className="top-bar">
         <div className="container top-bar-inner">
           <span className="top-bar-left">
-            <MapPinIcon /> Clifton, Karachi · Open today from 12:00 PM
+            <MapPinIcon size={15} /> Clifton, Karachi · Open today from 12:00 PM
           </span>
           <span className="top-bar-social">
-            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon /></a>
-            <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon /></a>
-            <a href={site.mapsSearch} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon /></a>
-            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon /></a>
-            <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Book on WhatsApp"><WhatsAppIcon /></a>
+            <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon size={16} /></a>
+            <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={16} /></a>
+            <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon size={16} /></a>
+            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={16} /></a>
+            <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={16} /></a>
           </span>
         </div>
       </div>
       <div className="container">
         <div className="header-inner">
           <Link href="/" className="logo" aria-label="Côte Rôtie home">
-            <Image src="/logo-mark.png" alt="Côte Rôtie logo" width={74} height={44} className="logo-img" priority />
+            <Image src="/logo.png" alt="Côte Rôtie logo" width={840} height={494} className="logo-img" priority />
             <span className="logo-text">
               <strong>Côte Rôtie</strong>
               <span>Clifton · Karachi</span>
@@ -64,9 +64,11 @@ export default function Header() {
             ))}
           </nav>
           <div className="header-cta">
-            <a className="btn btn-outline btn-sm" href={site.phoneHref}>Call</a>
-            <a className="btn btn-primary btn-sm" href={site.whatsappHref} target="_blank" rel="noreferrer">
-              Book on WhatsApp
+            <a className="btn btn-primary btn-sm" href={site.phoneHref}>
+              <PhoneIcon size={15} /> Call to Reserve
+            </a>
+            <a className="btn btn-outline btn-sm" href={site.whatsappHref} target="_blank" rel="noreferrer">
+              WhatsApp
             </a>
             <button
               className="menu-toggle"
@@ -82,8 +84,11 @@ export default function Header() {
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
-          <a className="btn btn-primary" href={site.whatsappHref} target="_blank" rel="noreferrer">
-            Book on WhatsApp
+          <a className="btn btn-primary" href={site.phoneHref}>
+            Call to Reserve — {site.phoneDisplay}
+          </a>
+          <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
+            Message on WhatsApp
           </a>
         </nav>
       </div>
