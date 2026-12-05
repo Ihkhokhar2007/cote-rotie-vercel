@@ -2,9 +2,16 @@ import type { Metadata } from "next";
 import GalleryGrid from "@/components/GalleryGrid";
 
 export const metadata: Metadata = {
-  title: "Gallery",
+  title: "Gallery — Terrace & Bistro Moments",
   description:
     "Step onto the Côte Rôtie terrace in Clifton, Karachi — garden seating, warm evening lights, and signature French bistro dishes.",
+  alternates: { canonical: "/gallery" },
+  openGraph: {
+    title: "Gallery | Côte Rôtie Karachi",
+    description: "Terrace seating, evening lights and signature dishes at Côte Rôtie, Clifton Karachi.",
+    url: "/gallery",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie terrace gallery, Clifton Karachi" }],
+  },
 };
 
 export default function GalleryPage() {
@@ -20,7 +27,7 @@ export default function GalleryPage() {
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section reveal-scroll">
         <div className="container">
           <GalleryGrid />
           <div className="note-box">

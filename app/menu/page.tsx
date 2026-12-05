@@ -3,9 +3,16 @@ import MenuFilter from "@/components/MenuFilter";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Menu",
+  title: "Menu — Steak Frites, Pasta, Brunch & Desserts",
   description:
     "Côte Rôtie menu — steak frites, prawn linguine, French burgers, pizza, pasta, brunch and desserts in Clifton, Karachi. Indicative prices.",
+  alternates: { canonical: "/menu" },
+  openGraph: {
+    title: "Menu | Côte Rôtie Karachi",
+    description: "Steak frites, prawn linguine, brunch, pizza, pasta and desserts at Côte Rôtie, Clifton Karachi.",
+    url: "/menu",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie menu, Clifton Karachi" }],
+  },
 };
 
 export default function MenuPage() {
@@ -21,7 +28,7 @@ export default function MenuPage() {
           </p>
         </div>
       </section>
-      <section className="section">
+      <section className="section reveal-scroll">
         <div className="container">
           <div className="grid-2" style={{ marginBottom: 10 }}>
             <div>

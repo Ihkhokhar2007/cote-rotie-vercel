@@ -1,16 +1,40 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { categories, formatPrice, menuItems, type MenuCategory } from "@/lib/menu";
 
 type Filter = "All" | MenuCategory;
 
 export default function MenuFilter() {
   const [filter, setFilter] = useState<Filter>("All");
-  const items = filter === "All" ? menuItems : menuItems.filter((i) => i.category === filter);
+  const [query, setQuery] = useState("");
+
+  const items = useMemo(() => {
+    const byCat = filter === "All" ? menuItems : menuItems.filter((i) => i.category === filter);
+    const q = query.trim().toLowerCase();
+    if (!q) return byCat;
+    return byCat.filter(
+      (i) => i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
+    );
+  }, [filter, query]);
 
   return (
     <div>
+      <div className="menu-search">
+        <label htmlFor="menu-search-input" className="sr-only">Search the menu</label>
+        <input
+          id="menu-search-input"
+          type="search"
+          placeholder="Search dishes — try steak, prawn, brunch…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        {query && (
+          <button type="button" className="filter-btn" onClick={() => setQuery("")}>
+            Clear
+          </button>
+        )}
+      </div>
       <div className="filters" role="tablist" aria-label="Menu categories">
         {categories.map((c) => (
           <button
@@ -23,9 +47,15 @@ export default function MenuFilter() {
           </button>
         ))}
       </div>
+      <p className="muted menu-count" aria-live="polite">
+        {items.length} {items.length === 1 ? "dish" : "dishes"}
+        {query ? ` matching “${query.trim()}”` : ""} {filter !== "All" ? `in ${filter}` : "on the menu"}
+      </p>
 
       {items.length === 0 ? (
-        <p className="muted">More items in this category are available at the restaurant. Please call for today&apos;s selection.</p>
+        <p className="muted">
+          No dishes match your search. Try another word, or call us for today&apos;s selection — brunch and beverage items are available at the restaurant.
+        </p>
       ) : (
         <div className="menu-list">
           {items.map((item) => (

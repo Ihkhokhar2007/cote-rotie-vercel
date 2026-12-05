@@ -1,7 +1,23 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import ReservationHelper from "@/components/ReservationHelper";
 import { site } from "@/lib/site";
 import { formatPrice, menuItems } from "@/lib/menu";
+import { BLUR_DATA_URL } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+  description:
+    "Côte Rôtie is a modern French bistro in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2,316 Google reviews. Book on WhatsApp.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+    description: "Modern bistro — selection of French classics and global favorites. Terrace dining in Clifton, Karachi.",
+    url: "/",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie French bistro, Clifton Karachi" }],
+  },
+};
 
 export default function HomePage() {
   const signatures = menuItems.filter((i) =>
@@ -11,7 +27,19 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <Image className="hero-img" src={site.heroImage} alt="Côte Rôtie bistro dining room" width={1600} height={1000} priority />
+        <Image
+          className="hero-img"
+          src={site.heroImage}
+          alt="Côte Rôtie bistro dining room"
+          width={1600}
+          height={1000}
+          sizes="100vw"
+          quality={80}
+          priority
+          fetchPriority="high"
+          placeholder="blur"
+          blurDataURL={BLUR_DATA_URL}
+        />
         <div className="container">
           <div className="hero-content reveal">
             <p className="eyebrow" style={{ color: "#d9b77c" }}>Clifton · Karachi</p>
@@ -36,7 +64,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="stats" aria-label="Restaurant highlights">
+      <section className="stats reveal-scroll" aria-label="Restaurant highlights">
         <div className="container">
           <div className="stats-grid">
             <div className="stat"><strong>4.3 ★</strong><span>Google rating</span></div>
@@ -47,7 +75,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section reveal-scroll">
         <div className="container grid-2">
           <div>
             <p className="eyebrow">Our Story</p>
@@ -74,12 +102,16 @@ export default function HomePage() {
               alt="Outdoor terrace dining with greenery"
               width={1200}
               height={900}
+              sizes="(max-width: 900px) 100vw, 50vw"
+              quality={80}
+              placeholder="blur"
+              blurDataURL={BLUR_DATA_URL}
             />
           </div>
         </div>
       </section>
 
-      <section className="section-tight" style={{ background: "#fff", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
+      <section className="section-tight reveal-scroll" style={{ background: "#fff", borderTop: "1px solid var(--line)", borderBottom: "1px solid var(--line)" }}>
         <div className="container">
           <div className="center" style={{ marginBottom: 36 }}>
             <p className="eyebrow">Signatures</p>
@@ -101,6 +133,10 @@ export default function HomePage() {
                   alt={item.name}
                   width={1000}
                   height={700}
+                  sizes="(max-width: 900px) 100vw, 33vw"
+                  quality={80}
+                  placeholder="blur"
+                  blurDataURL={BLUR_DATA_URL}
                 />
                 <div className="card-body">
                   {item.popular && <span className="badge">Popular</span>}
@@ -117,16 +153,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section reveal-scroll">
         <div className="container">
           <div className="cta-band">
             <h2>Reserve your table in one tap.</h2>
             <p>
-              No forms, no waiting. Message us on WhatsApp with your date, time, and party size —
-              we will confirm your table directly.
+              Pick a date, time, and party size — we will prepare your WhatsApp message.
+              No forms to submit, no account needed. We confirm directly.
             </p>
-            <div className="hero-actions">
-              <a className="btn btn-light" href={site.whatsappHref} target="_blank" rel="noreferrer">Book on WhatsApp</a>
+            <ReservationHelper compact />
+            <div className="hero-actions" style={{ marginTop: 16 }}>
               <a className="btn btn-outline" href={site.phoneHref} style={{ borderColor: "#fff", color: "#fff" }}>
                 Call {site.phoneDisplay}
               </a>
