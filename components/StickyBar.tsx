@@ -1,12 +1,15 @@
 import { site } from "@/lib/site";
+import CtaButton from "@/components/CtaButton";
 
 export default function StickyBar() {
   return (
     <div className="sticky-bar" aria-label="Quick contact">
-      <a className="btn btn-primary" href={site.phoneHref}>Call to Reserve</a>
-      <a className="btn btn-light" href={site.whatsappHref} target="_blank" rel="noreferrer">
+      <CtaButton href={site.phoneHref} icon="call" small>
+        Call to Reserve
+      </CtaButton>
+      <CtaButton href={site.whatsappHref} icon="whatsapp" small external>
         WhatsApp
-      </a>
+      </CtaButton>
     </div>
   );
 }

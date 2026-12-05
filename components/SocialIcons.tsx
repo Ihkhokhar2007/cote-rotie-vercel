@@ -54,6 +54,50 @@ export function MailIcon({ className, size = 20 }: IconProps) {
   );
 }
 
+export function ArrowUpRightIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2.6} className={className} width={size} height={size}>
+      <path d="M7 17L17 7" />
+      <path d="M9 7h8v8" />
+    </svg>
+  );
+}
+
+export function ForkKnifeIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2} className={className} width={size} height={size}>
+      <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+      <path d="M7 2v20" />
+      <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+    </svg>
+  );
+}
+
+export function StarIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    </svg>
+  );
+}
+
+export function CompassIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2} className={className} width={size} height={size}>
+      <circle cx="12" cy="12" r="10" />
+      <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+    </svg>
+  );
+}
+
+export function ChevronUpIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2.4} className={className} width={size} height={size}>
+      <polyline points="18 15 12 9 6 15" />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ className, size = 20 }: IconProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -1,9 +1,23 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { categories, formatPrice, menuItems, type MenuCategory } from "@/lib/menu";
+import { categories, formatPrice, menuItems, type MenuCategory, type MenuItem } from "@/lib/menu";
 
 type Filter = "All" | MenuCategory;
+
+function MenuItemRow({ item }: { item: MenuItem }) {
+  return (
+    <article className="menu-item">
+      <div className="menu-line">
+        <h3>{item.name}</h3>
+        {item.popular && <span className="badge">Popular</span>}
+        <span className="menu-dots" aria-hidden="true" />
+        <span className="price-tag">{formatPrice(item.price)}</span>
+      </div>
+      {item.description && <p>{item.description}</p>}
+    </article>
+  );
+}
 
 export default function MenuFilter() {
   const [filter, setFilter] = useState<Filter>("All");
@@ -17,6 +31,8 @@ export default function MenuFilter() {
       (i) => i.name.toLowerCase().includes(q) || i.description.toLowerCase().includes(q)
     );
   }, [filter, query]);
+
+  const grouped = filter === "All" && !query.trim();
 
   return (
     <div>
@@ -57,18 +73,32 @@ export default function MenuFilter() {
           No dishes match your search. Try another word, or call us for today&apos;s selection — brunch and beverage items are available at the restaurant.
         </p>
       ) : (
-        <div className="menu-list">
-          {items.map((item) => (
-            <article className="menu-item" key={item.name}>
-              <div className="menu-line">
-                <h3>{item.name}</h3>
-                {item.popular && <span className="badge">Popular</span>}
-                <span className="menu-dots" aria-hidden="true" />
-                <span className="price-tag">{formatPrice(item.price)}</span>
-              </div>
-              <p>{item.description}</p>
-            </article>
-          ))}
+        <div className="menu-card">
+          {grouped ? (
+            categories
+              .filter((c): c is MenuCategory => c !== "All")
+              .map((category) => {
+                const catItems = items.filter((i) => i.category === category);
+                if (catItems.length === 0) return null;
+                return (
+                  <div className="menu-category" key={category}>
+                    <h3 className="menu-category-title">{category}</h3>
+                    <div className="menu-category-rule" aria-hidden="true" />
+                    <div className="menu-list">
+                      {catItems.map((item) => (
+                        <MenuItemRow key={item.name} item={item} />
+                      ))}
+                    </div>
+                  </div>
+                );
+              })
+          ) : (
+            <div className="menu-list">
+              {items.map((item) => (
+                <MenuItemRow key={item.name} item={item} />
+              ))}
+            </div>
+          )}
         </div>
       )}
 

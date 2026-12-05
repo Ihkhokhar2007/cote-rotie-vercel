@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Côte Rôtie — French Bistro in Clifton, Karachi",
+    default: "Côte Rôtie — French Restaurant in Clifton, Karachi",
     template: "%s | Côte Rôtie Karachi",
   },
   description:
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     shortcut: ["/favicon.ico"],
   },
   openGraph: {
-    title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+    title: "Côte Rôtie — French Restaurant in Clifton, Karachi",
     description:
       "Modern bistro — selection of French classics and global favorites. Terrace dining in Clifton, Karachi.",
     type: "website",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+    title: "Côte Rôtie — French Restaurant in Clifton, Karachi",
     description: "French classics and global favorites, terrace dining, weekend brunch in Clifton, Karachi.",
     images: ["/og-image.jpg"],
   },

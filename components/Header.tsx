@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
+import CtaButton from "@/components/CtaButton";
 import { FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 const links = [
@@ -85,12 +86,14 @@ export default function Header() {
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
-          <a className="btn btn-primary" href={site.phoneHref}>
-            Call to Reserve — {site.phoneDisplay}
-          </a>
-          <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
-            Message on WhatsApp
-          </a>
+          <div style={{ marginTop: 12, display: "grid", gap: 10 }}>
+            <CtaButton href={site.phoneHref} icon="call">
+              Call to Reserve — {site.phoneDisplay}
+            </CtaButton>
+            <CtaButton href={site.whatsappHref} icon="whatsapp" external>
+              Message on WhatsApp
+            </CtaButton>
+          </div>
         </nav>
       </div>
     </header>

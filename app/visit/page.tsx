@@ -1,24 +1,64 @@
 import type { Metadata } from "next";
 import ReservationHelper from "@/components/ReservationHelper";
-import { FacebookIcon, InstagramIcon, MapPinIcon, PhoneIcon } from "@/components/SocialIcons";
+import CtaButton from "@/components/CtaButton";
+import { FacebookIcon, InstagramIcon, MapPinIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
+import { faqSchema, type FaqItem } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Visit Us — Hours, Directions & Reservations",
+  title: { absolute: "Visit Côte Rôtie — Clifton Karachi | Hours & Directions" },
   description:
     "Visit Côte Rôtie inside Alliance Française, Block 8 Kehkashan, Clifton, Karachi. Opening hours, directions, and reservations by phone.",
   alternates: { canonical: "/visit" },
   openGraph: {
-    title: "Visit Us | Côte Rôtie Karachi",
+    title: "Visit Côte Rôtie — Clifton Karachi | Hours & Directions",
     description: "Hours, directions and reservations for Côte Rôtie, Clifton Karachi.",
     url: "/visit",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Visit Côte Rôtie, Clifton Karachi" }],
   },
 };
 
+const faqs: FaqItem[] = [
+  {
+    question: "How do I reserve a table at Côte Rôtie?",
+    answer:
+      "Reservations are taken by phone — call +92 316 2882880 to book your table. You can also prepare your date, time, and guest details on this page and send them on WhatsApp; the restaurant confirms directly.",
+  },
+  {
+    question: "Where is Côte Rôtie located?",
+    answer:
+      "Côte Rôtie is inside Alliance Française, Plot/St-1, Block 8, Kehkashan, Clifton, Karachi, Pakistan — look for the leafy terrace with white chairs and marble tables.",
+  },
+  {
+    question: "What are the opening hours?",
+    answer:
+      "Monday to Thursday 12:00 PM – 11:30 PM, Friday 12:00 PM – 12:00 AM, Saturday 11:30 AM – 12:00 AM, and Sunday 11:30 AM – 11:30 PM. Brunch is served on weekends.",
+  },
+  {
+    question: "Is parking available?",
+    answer:
+      "Yes — free street parking is available nearby, along with outdoor terrace seating and a wheelchair-accessible entrance and seating.",
+  },
+  {
+    question: "Does Côte Rôtie serve brunch?",
+    answer:
+      "Yes, brunch runs on weekends from 11:30 AM, with dishes like brioche French toast and the French omelette with Gruyère. Weekend tables fill quickly, so calling ahead to reserve is recommended.",
+  },
+  {
+    question: "Is Côte Rôtie good for groups and families?",
+    answer:
+      "Yes — Côte Rôtie is good for groups and kids, with terrace and banquet-style seating for larger tables. Call ahead so the team can prepare your table.",
+  },
+];
+
 export default function VisitPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }}
+      />
+      {/* 1 — Hero */}
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Visit Us</p>
@@ -26,6 +66,8 @@ export default function VisitPage() {
           <p>Inside Alliance Française, Block 8 Kehkashan — with terrace seating, street parking nearby, and brunch on weekends.</p>
         </div>
       </section>
+
+      {/* 2 — Hours + info */}
       <section className="section reveal-scroll">
         <div className="container grid-2" style={{ alignItems: "start" }}>
           <div>
@@ -73,16 +115,19 @@ export default function VisitPage() {
               {" · "}
               <a href={site.facebook} target="_blank" rel="noreferrer">Facebook</a>
             </div>
-            <a className="btn btn-primary" href={site.phoneHref}>
-              <PhoneIcon size={16} /> Call to Reserve
-            </a>
-            <a className="btn btn-outline" href={site.mapsUrl} target="_blank" rel="noreferrer">
-              Get Directions on Google Maps
-            </a>
+            <CtaButton href={site.phoneHref} icon="call">
+              Call to Reserve
+            </CtaButton>
+            <CtaButton href={site.mapsUrl} icon="directions" external>
+              Get Directions
+            </CtaButton>
           </div>
         </div>
+      </section>
 
-        <div className="container" style={{ marginTop: 48 }}>
+      {/* 3 — Reserve */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container">
           <div className="center" style={{ marginBottom: 24 }}>
             <p className="eyebrow">Reserve</p>
             <h2 style={{ fontSize: "2rem" }}>Book your table</h2>
@@ -93,8 +138,30 @@ export default function VisitPage() {
           </div>
           <ReservationHelper />
         </div>
+      </section>
 
-        <div className="container" style={{ marginTop: 48 }}>
+      {/* 4 — FAQ */}
+      <section className="section-tight reveal-scroll signatures-band">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 26 }}>
+            <p className="eyebrow">FAQ</p>
+            <h2 style={{ fontSize: "2rem" }}>Questions, answered</h2>
+            <div className="rule" />
+          </div>
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <article className="faq-item" key={f.question}>
+                <h3>{f.question}</h3>
+                <p>{f.answer}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5 — Follow & find us */}
+      <section className="section reveal-scroll">
+        <div className="container">
           <div className="center" style={{ marginBottom: 24 }}>
             <p className="eyebrow">Follow &amp; Find Us</p>
             <h2 style={{ fontSize: "2rem" }}>Côte Rôtie online</h2>
@@ -123,6 +190,11 @@ export default function VisitPage() {
             <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
               See our Google Business Profile — reviews, photos &amp; updates ↗
             </a>
+          </div>
+          <div className="center" style={{ marginTop: 30 }}>
+            <CtaButton href={site.phoneHref} icon="call">
+              Call to Reserve
+            </CtaButton>
           </div>
         </div>
       </section>

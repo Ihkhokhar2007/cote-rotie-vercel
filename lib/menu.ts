@@ -158,5 +158,5 @@ export const categories: Array<"All" | MenuCategory> = [
 
 export function formatPrice(price: number | null): string {
   if (price === null) return "Price on request";
-  return `Rs ${price.toLocaleString("en-PK")}`;
+  return `Rs. ${price.toLocaleString("en-PK")}`;
 }

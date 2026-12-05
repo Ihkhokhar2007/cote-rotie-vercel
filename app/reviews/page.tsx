@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PhoneIcon } from "@/components/SocialIcons";
+import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Reviews — 4.3 from 2,316 Google Reviews",
+  title: { absolute: "Reviews | Côte Rôtie Karachi — 4.3 from 2,316 Google Reviews" },
   description:
     "Côte Rôtie Clifton is rated 4.3 from 2,316 Google reviews. See the rating breakdown and what guests mention most.",
   alternates: { canonical: "/reviews" },
@@ -47,6 +47,7 @@ export default function ReviewsPage() {
   const total = breakdown.reduce((s, b) => s + b.count, 0);
   return (
     <>
+      {/* 1 — Hero */}
       <section className="page-hero">
         <div className="container">
           <p className="eyebrow">Reviews</p>
@@ -58,6 +59,8 @@ export default function ReviewsPage() {
           </p>
         </div>
       </section>
+
+      {/* 2 — Rating summary + breakdown */}
       <section className="section reveal-scroll">
         <div className="container">
           <div className="rating-hero" style={{ marginBottom: 44 }}>
@@ -66,7 +69,7 @@ export default function ReviewsPage() {
             <p className="muted">{site.reviewCount.toLocaleString()} Google reviews · Clifton, Karachi</p>
           </div>
 
-          <div className="grid-2" style={{ alignItems: "stretch", gap: 26, marginBottom: 26 }}>
+          <div className="grid-2" style={{ alignItems: "stretch", gap: 26 }}>
             <article className="theme-card">
               <h3>Rating breakdown</h3>
               <p style={{ marginBottom: 16 }}>From {total.toLocaleString()} Google reviews:</p>
@@ -91,10 +94,16 @@ export default function ReviewsPage() {
               <p>
                 Every review lives on our Google Business Profile — read what guests say in
                 their own words, see photos, and leave your own review after your visit.
+                You can also find Côte Rôtie on TripAdvisor.
               </p>
               <p style={{ marginTop: 14 }}>
                 <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
                   Open our Google profile ↗
+                </a>
+              </p>
+              <p style={{ marginTop: 10 }}>
+                <a href={site.tripadvisor} target="_blank" rel="noreferrer" className="text-link">
+                  Côte Rôtie on TripAdvisor ↗
                 </a>
               </p>
               <p style={{ marginTop: 10 }}>
@@ -104,8 +113,13 @@ export default function ReviewsPage() {
               </p>
             </article>
           </div>
+        </div>
+      </section>
 
-          <div className="center" style={{ margin: "44px 0 26px" }}>
+      {/* 3 — What guests mention */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="center" style={{ marginBottom: 26 }}>
             <p className="eyebrow">In Guests&apos; Words, Summarized</p>
             <h2 style={{ fontSize: "2rem" }}>What guests mention</h2>
             <div className="rule" />
@@ -118,8 +132,13 @@ export default function ReviewsPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="center" style={{ margin: "48px 0 26px" }}>
+      {/* 4 — Moments guests share */}
+      <section className="section-tight reveal-scroll signatures-band">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 26 }}>
             <p className="eyebrow">From the Terrace</p>
             <h2 style={{ fontSize: "2rem" }}>Moments guests share</h2>
             <div className="rule" />
@@ -138,17 +157,24 @@ export default function ReviewsPage() {
               </figure>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="center" style={{ marginTop: 48 }}>
-            <p className="lead" style={{ marginBottom: 18 }}>Experience it yourself this week.</p>
-            <div className="hero-actions" style={{ justifyContent: "center" }}>
-              <a className="btn btn-primary" href={site.phoneHref}>
-                <PhoneIcon size={16} /> Call to Reserve
-              </a>
-              <a className="btn btn-outline" href={site.googleProfile} target="_blank" rel="noreferrer">
-                Read Reviews on Google
-              </a>
-            </div>
+      {/* 5 — CTA */}
+      <section className="section reveal-scroll">
+        <div className="container center">
+          <p className="eyebrow">Your Turn</p>
+          <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Experience it yourself this week.</h2>
+          <p className="lead" style={{ marginBottom: 22 }}>
+            Reserve a table, then tell Karachi what you think.
+          </p>
+          <div className="hero-actions" style={{ justifyContent: "center" }}>
+            <CtaButton href={site.phoneHref} icon="call">
+              Call to Reserve
+            </CtaButton>
+            <CtaButton href={site.googleProfile} icon="reviews" external>
+              Read Reviews on Google
+            </CtaButton>
           </div>
         </div>
       </section>

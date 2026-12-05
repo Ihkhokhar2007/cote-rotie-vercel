@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ChevronUpIcon } from "@/components/SocialIcons";
 
 export default function BackToTop() {
   const [show, setShow] = useState(false);
@@ -18,7 +19,7 @@ export default function BackToTop() {
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
     >
-      ↑
+      <ChevronUpIcon size={22} />
     </button>
   );
 }

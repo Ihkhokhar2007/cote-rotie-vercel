@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import MenuFilter from "@/components/MenuFilter";
-import { PhoneIcon } from "@/components/SocialIcons";
+import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/site";
+import { formatPrice, menuItems } from "@/lib/menu";
+import { menuSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Menu — Starters, Mains, Pasta, Brunch & Coffee",
+  title: { absolute: "Menu | Côte Rôtie Karachi — French Classics & Brunch" },
   description:
-    "The Côte Rôtie menu in Clifton, Karachi — starters, salads, sandwiches, tartines, mains, pasta, sides, beverages, coffee & tea, juices and artisanal breads.",
+    "The Côte Rôtie menu in Clifton, Karachi — starters, salads, sandwiches, tartines, mains, pasta, sides, beverages, coffee & tea, juices and artisanal breads, with prices.",
   alternates: { canonical: "/menu" },
   openGraph: {
-    title: "Menu | Côte Rôtie Karachi",
+    title: "Menu | Côte Rôtie Karachi — French Classics & Brunch",
     description: "Starters, mains, pasta, sandwiches, brunch and coffee at Côte Rôtie, Clifton Karachi.",
     url: "/menu",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie menu, Clifton Karachi" }],
@@ -18,8 +20,14 @@ export const metadata: Metadata = {
 };
 
 export default function MenuPage() {
+  const breads = menuItems.filter((i) => i.category === "Breads");
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(menuSchema()) }}
+      />
       {/* 1 — Hero */}
       <section className="page-hero">
         <div className="container">
@@ -85,9 +93,9 @@ export default function MenuPage() {
           </div>
           <div className="grid-3">
             {[
-              { src: "/images/french-burger.jpg", alt: "CR French Burger at Côte Rôtie", caption: "CR French Burger — Rs 4,500" },
-              { src: "/images/fish-chips.jpg", alt: "Fish and chips at Côte Rôtie", caption: "Fish & Chips — Rs 2,950" },
-              { src: "/images/steak-plate.jpg", alt: "Grilled plate at Côte Rôtie", caption: "Steak Montreal — Rs 4,350" },
+              { src: "/images/french-burger.jpg", alt: "CR French Burger at Côte Rôtie", caption: "CR French Burger — Rs. 4,500" },
+              { src: "/images/fish-chips.jpg", alt: "Fish and chips at Côte Rôtie", caption: "Fish & Chips — Rs. 2,950" },
+              { src: "/images/steak-plate.jpg", alt: "Grilled plate at Côte Rôtie", caption: "Steak Montreal — Rs. 4,350" },
             ].map((img) => (
               <figure className="signature" key={img.src}>
                 <div className="signature-img">
@@ -100,8 +108,34 @@ export default function MenuPage() {
         </div>
       </section>
 
-      {/* 5 — Reserve CTA */}
+      {/* 5 — Breads & takeaway */}
       <section className="section reveal-scroll">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 30 }}>
+            <p className="eyebrow">Breads &amp; Takeaway</p>
+            <h2 style={{ fontSize: "2rem" }}>From the bread counter</h2>
+            <div className="rule" />
+            <p className="lead">Baguettes, focaccia, ciabatta and advance-order loaves — available for takeaway.</p>
+          </div>
+          <div className="menu-card">
+            <div className="menu-list">
+              {breads.map((item) => (
+                <article className="menu-item" key={item.name}>
+                  <div className="menu-line">
+                    <h3>{item.name}</h3>
+                    <span className="menu-dots" aria-hidden="true" />
+                    <span className="price-tag">{formatPrice(item.price)}</span>
+                  </div>
+                  {item.description && <p>{item.description}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — Reserve CTA */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container center">
           <p className="eyebrow">Reservations</p>
           <h2 style={{ fontSize: "2rem", marginBottom: 12 }}>Hungry? Reserve first.</h2>
@@ -109,12 +143,12 @@ export default function MenuPage() {
             Tables fill quickly on weekends — call us to book your table on the terrace.
           </p>
           <div className="hero-actions" style={{ justifyContent: "center" }}>
-            <a className="btn btn-primary" href={site.phoneHref}>
-              <PhoneIcon size={16} /> Call to Reserve
-            </a>
-            <a className="btn btn-outline" href={site.whatsappHref} target="_blank" rel="noreferrer">
+            <CtaButton href={site.phoneHref} icon="call">
+              Call to Reserve
+            </CtaButton>
+            <CtaButton href={site.whatsappHref} icon="whatsapp" external>
               Message on WhatsApp
-            </a>
+            </CtaButton>
           </div>
         </div>
       </section>

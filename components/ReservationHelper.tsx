@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { site } from "@/lib/site";
+import CtaButton from "@/components/CtaButton";
 
 const TIMES = [
   "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
@@ -83,12 +84,12 @@ export default function ReservationHelper({ compact = false }: { compact?: boole
         )}
       </div>
       <div className="reserve-actions">
-        <a className="btn btn-primary" href={site.phoneHref}>
+        <CtaButton href={site.phoneHref} icon="call">
           Call to Reserve — {site.phoneDisplay}
-        </a>
-        <a className="btn btn-outline" href={href} target="_blank" rel="noreferrer">
+        </CtaButton>
+        <CtaButton href={href} icon="whatsapp" external>
           Send Details on WhatsApp
-        </a>
+        </CtaButton>
       </div>
       <p className="reserve-note">
         Reservations are taken by phone. Prefer messaging? The WhatsApp button prepares your

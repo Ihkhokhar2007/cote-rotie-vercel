@@ -1,5 +1,6 @@
 import { site } from "@/lib/site";
 import { siteUrl } from "@/lib/seo";
+import { categories, menuItems } from "@/lib/menu";
 
 const dayMap: Record<string, string> = {
   Monday: "Monday",
@@ -65,6 +66,60 @@ export function restaurantSchema() {
       ratingValue: site.rating,
       reviewCount: site.reviewCount,
     },
-    sameAs: [site.instagram, site.facebook, site.mapsUrl, site.googleProfile],
+    sameAs: [site.instagram, site.facebook, site.tripadvisor, site.mapsUrl, site.googleProfile],
+  };
+}
+
+/** Menu schema built from the real dishes + prices in lib/menu.ts. */
+export function menuSchema() {
+  const sections = categories
+    .filter((c) => c !== "All")
+    .map((category) => ({
+      "@type": "MenuSection",
+      name: category,
+      hasMenuItem: menuItems
+        .filter((i) => i.category === category)
+        .map((i) => ({
+          "@type": "MenuItem",
+          name: i.name,
+          ...(i.description ? { description: i.description } : {}),
+          ...(i.price !== null
+            ? {
+                offers: {
+                  "@type": "Offer",
+                  price: i.price,
+                  priceCurrency: "PKR",
+                },
+              }
+            : {}),
+        })),
+    }))
+    .filter((s) => s.hasMenuItem.length > 0);
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Menu",
+    name: "Côte Rôtie Menu — Clifton, Karachi",
+    url: `${siteUrl}/menu`,
+    inLanguage: "en",
+    hasMenuSection: sections,
+  };
+}
+
+export type FaqItem = { question: string; answer: string };
+
+/** FAQPage schema for the Visit page FAQ section. */
+export function faqSchema(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
   };
 }

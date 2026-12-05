@@ -14,6 +14,8 @@ export const site = {
   instagram: "https://www.instagram.com/coterotiekhi/",
   instagramHandle: "@coterotiekhi",
   facebook: "https://www.facebook.com/coterotiekhi",
+  tripadvisor:
+    "https://www.tripadvisor.in/Restaurant_Review-g295414-d9739246-Reviews-Cote_Rotie-Karachi_Sindh_Province.html",
   // Exact links provided by Faizan (2026-12-05) — use these, never search URLs.
   mapsUrl: "https://maps.app.goo.gl/rjENZim2C9j1Zfp6A",
   googleProfile: "https://share.google/KQYKjp1yQm1ntiz4M",

@@ -1,21 +1,20 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import ReservationHelper from "@/components/ReservationHelper";
-import { PhoneIcon } from "@/components/SocialIcons";
+import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/site";
 import { formatPrice, menuItems } from "@/lib/menu";
 
 export const metadata: Metadata = {
-  title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+  title: { absolute: "Côte Rôtie — French Restaurant in Clifton, Karachi" },
   description:
-    "Côte Rôtie is a modern French bistro in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2,316 Google reviews. Call to reserve.",
+    "Côte Rôtie is a modern French restaurant in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2,316 Google reviews. Call to reserve.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Côte Rôtie — French Bistro in Clifton, Karachi",
+    title: "Côte Rôtie — French Restaurant in Clifton, Karachi",
     description: "Modern bistro — selection of French classics and global favorites. Terrace dining in Clifton, Karachi.",
     url: "/",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie French bistro, Clifton Karachi" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Côte Rôtie French restaurant, Clifton Karachi" }],
   },
 };
 
@@ -37,6 +36,7 @@ export default function HomePage() {
   const signatures = menuItems.filter((i) =>
     ["CR French Burger", "Fish & Chips", "Shrimp Scampi with Linguine"].includes(i.name)
   );
+  const popular = menuItems.filter((i) => i.popular);
 
   return (
     <>
@@ -61,10 +61,12 @@ export default function HomePage() {
               shrimp scampi linguine, and slow weekend brunch.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={site.phoneHref}>
-                <PhoneIcon size={16} /> Call to Reserve
-              </a>
-              <Link className="btn btn-light" href="/menu">View Menu</Link>
+              <CtaButton href={site.phoneHref} icon="call">
+                Call to Reserve
+              </CtaButton>
+              <CtaButton href="/menu" icon="menu">
+                View Menu
+              </CtaButton>
             </div>
             <div className="hero-meta">
               <span><strong>★ {site.rating}</strong> · {site.reviewCount.toLocaleString()} Google reviews</span>
@@ -75,7 +77,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 2 — Who we are */}
+      {/* 2 — Welcome / About */}
       <section className="section reveal-scroll">
         <div className="container grid-2">
           <div>
@@ -93,8 +95,12 @@ export default function HomePage() {
               available. To book a table, call us — {site.phoneDisplay}.
             </p>
             <div className="hero-actions">
-              <Link className="btn btn-outline" href="/gallery">See the Terrace</Link>
-              <Link className="btn btn-primary" href="/visit">Plan Your Visit</Link>
+              <CtaButton href="/gallery" icon="visit">
+                See the Terrace
+              </CtaButton>
+              <CtaButton href="/visit" icon="visit">
+                Plan Your Visit
+              </CtaButton>
             </div>
           </div>
           <div className="img-frame">
@@ -109,7 +115,45 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3 — Signatures */}
+      {/* 3 — Chef Story */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container grid-2">
+          <div className="img-frame">
+            <Image
+              src="/images/interior-counter.jpg"
+              alt="The counter inside Côte Rôtie, Clifton Karachi"
+              width={1600}
+              height={1200}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Chef Story</p>
+            <h2 style={{ fontSize: "2.2rem", marginBottom: 16 }}>Chef Faheem Jaffer, since 2015</h2>
+            <div className="rule" />
+            <p className="muted" style={{ marginBottom: 14 }}>
+              Côte Rôtie is the creation of owner and head chef <strong>Faheem Jaffer</strong>,
+              who opened the bistro in December 2015 inside Alliance Française, Clifton —
+              bringing a contemporary French bistro to Karachi.
+            </p>
+            <p className="muted" style={{ marginBottom: 26 }}>
+              Before Côte Rôtie, Chef Faheem trained for two years at Okra. That grounding in
+              classic technique shows on the plate today: French classics done properly,
+              alongside the global favourites guests order again and again.
+            </p>
+            <div className="hero-actions">
+              <CtaButton href="/reviews" icon="reviews">
+                Read Reviews
+              </CtaButton>
+              <CtaButton href={site.phoneHref} icon="call">
+                Call to Reserve
+              </CtaButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4 — Signatures */}
       <section className="section-tight reveal-scroll signatures-band">
         <div className="container">
           <div className="center" style={{ marginBottom: 36 }}>
@@ -143,76 +187,75 @@ export default function HomePage() {
             ))}
           </div>
           <div className="center" style={{ marginTop: 36 }}>
-            <Link className="btn btn-outline" href="/menu">Explore the Full Menu</Link>
+            <CtaButton href="/menu" icon="menu">
+              Explore the Full Menu
+            </CtaButton>
           </div>
         </div>
       </section>
 
-      {/* 4 — Weekend brunch */}
+      {/* 5 — Menu Preview */}
       <section className="section reveal-scroll">
-        <div className="container grid-2">
-          <div className="img-frame">
-            <Image
-              src="/images/french-toast.jpg"
-              alt="Brioche French toast at Côte Rôtie"
-              width={1600}
-              height={1200}
-              loading="lazy"
-            />
-          </div>
-          <div>
-            <p className="eyebrow">Weekend Brunch</p>
-            <h2 style={{ fontSize: "2.2rem", marginBottom: 16 }}>Slow mornings, done properly</h2>
+        <div className="container">
+          <div className="center" style={{ marginBottom: 30 }}>
+            <p className="eyebrow">Menu Preview</p>
+            <h2 style={{ fontSize: "2.2rem" }}>Popular right now</h2>
             <div className="rule" />
-            <p className="muted" style={{ marginBottom: 14 }}>
-              Brunch runs on weekends from 11:30 AM — brioche French toast with powdered sugar
-              and syrup, French omelette with Gruyère, fresh juices, smoothies, and coffee
-              from the espresso bar.
-            </p>
-            <p className="muted" style={{ marginBottom: 26 }}>
-              Take the terrace table under the vines, order the French toast, and stay for a
-              second cappuccino. Weekend tables go first — call ahead to reserve.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-primary" href={site.phoneHref}>
-                <PhoneIcon size={16} /> Reserve for Brunch
-              </a>
-              <Link className="btn btn-outline" href="/menu">See the Menu</Link>
+            <p className="lead">Guest favourites from the current Côte Rôtie menu.</p>
+          </div>
+          <div className="menu-card">
+            <div className="menu-list">
+              {popular.map((item) => (
+                <article className="menu-item" key={item.name}>
+                  <div className="menu-line">
+                    <h3>{item.name}</h3>
+                    <span className="badge">Popular</span>
+                    <span className="menu-dots" aria-hidden="true" />
+                    <span className="price-tag">{formatPrice(item.price)}</span>
+                  </div>
+                  {item.description && <p>{item.description}</p>}
+                </article>
+              ))}
             </div>
           </div>
+          <div className="center" style={{ marginTop: 32 }}>
+            <CtaButton href="/menu" icon="menu">
+              View Full Menu
+            </CtaButton>
+          </div>
         </div>
       </section>
 
-      {/* 5 — Seasonal menus & live screenings */}
+      {/* 6 — Private Dining / Events */}
       <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container grid-2">
           <div>
-            <p className="eyebrow">At the Bistro</p>
-            <h2 style={{ fontSize: "2.2rem", marginBottom: 16 }}>Seasonal menus &amp; live screenings</h2>
+            <p className="eyebrow">Private Dining &amp; Events</p>
+            <h2 style={{ fontSize: "2.2rem", marginBottom: 16 }}>Brunch, gatherings &amp; big nights</h2>
             <div className="rule" />
             <p className="muted" style={{ marginBottom: 14 }}>
-              Through the year, the kitchen runs seasonal menus — festive dinners with
-              pre-order specials, holiday favourites, and limited-time dishes that don&apos;t
-              stay on the regular menu.
+              Weekend brunch runs from 11:30 AM — brioche French toast, the French omelette
+              with Gruyère, fresh juices, smoothies, and coffee from the espresso bar. The
+              terrace and banquet seating suit family gatherings and larger tables.
             </p>
             <p className="muted" style={{ marginBottom: 26 }}>
-              Big match nights are screened live at the bistro, with special late-night menus
-              for the occasion. Follow {site.instagramHandle} on Instagram for what&apos;s on,
-              or call us to ask about the next seasonal menu or screening.
+              Through the year the kitchen runs seasonal menus, and big match nights are
+              screened live at the bistro. Follow {site.instagramHandle} on Instagram for
+              what&apos;s on, or call us to plan a group table.
             </p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={site.phoneHref}>
-                <PhoneIcon size={16} /> Ask What&apos;s On
-              </a>
-              <a className="btn btn-outline" href={site.instagram} target="_blank" rel="noreferrer">
+              <CtaButton href={site.phoneHref} icon="call">
+                Plan a Gathering
+              </CtaButton>
+              <CtaButton href={site.instagram} icon="instagram" external>
                 Follow on Instagram
-              </a>
+              </CtaButton>
             </div>
           </div>
           <div className="img-frame">
             <Image
-              src="/images/terrace-night.jpg"
-              alt="Côte Rôtie terrace at night with fairy lights"
+              src="/images/banquet.jpg"
+              alt="Long banquet table with string lights at Côte Rôtie"
               width={1600}
               height={1200}
               loading="lazy"
@@ -221,7 +264,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6 — Gallery preview */}
+      {/* 7 — Gallery Preview */}
       <section className="section-tight reveal-scroll signatures-band">
         <div className="container">
           <div className="center" style={{ marginBottom: 36 }}>
@@ -231,7 +274,7 @@ export default function HomePage() {
           </div>
           <div className="grid-3">
             {[
-              { src: "/images/banquet.jpg", alt: "Long banquet table with string lights at Côte Rôtie", caption: "For larger tables" },
+              { src: "/images/terrace-night.jpg", alt: "Côte Rôtie terrace at night with fairy lights", caption: "Terrace evenings" },
               { src: "/images/pizza.jpg", alt: "Mushroom cheese pizza at Côte Rôtie", caption: "Pizza, made to order" },
               { src: "/images/napkin.jpg", alt: "CR branded napkin and table setting at Côte Rôtie", caption: "At the table" },
             ].map((img) => (
@@ -244,12 +287,14 @@ export default function HomePage() {
             ))}
           </div>
           <div className="center" style={{ marginTop: 36 }}>
-            <Link className="btn btn-outline" href="/gallery">View Full Gallery</Link>
+            <CtaButton href="/gallery" icon="visit">
+              View Full Gallery
+            </CtaButton>
           </div>
         </div>
       </section>
 
-      {/* 7 — Reviews summary */}
+      {/* 8 — Reviews */}
       <section className="section reveal-scroll">
         <div className="container grid-2">
           <div className="rating-hero">
@@ -258,10 +303,12 @@ export default function HomePage() {
             <p className="stars" aria-label="Rated 4.3 out of 5">★★★★☆</p>
             <p className="muted">{site.reviewCount.toLocaleString()} Google reviews</p>
             <div className="hero-actions" style={{ justifyContent: "center", marginTop: 20 }}>
-              <a className="btn btn-outline" href={site.googleProfile} target="_blank" rel="noreferrer">
+              <CtaButton href="/reviews" icon="reviews">
+                What Guests Say
+              </CtaButton>
+              <CtaButton href={site.googleProfile} icon="reviews" external>
                 Read Reviews on Google
-              </a>
-              <Link className="btn btn-primary" href="/reviews">What Guests Say</Link>
+              </CtaButton>
             </div>
           </div>
           <div className="rating-bars" aria-label="Rating breakdown">
@@ -283,8 +330,37 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8 — Visit / reserve */}
-      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+      {/* 9 — Instagram Strip */}
+      <section className="section-tight reveal-scroll signatures-band">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 30 }}>
+            <p className="eyebrow">On Instagram</p>
+            <h2 style={{ fontSize: "2.2rem" }}>{site.instagramHandle}</h2>
+            <div className="rule" />
+            <p className="lead">Seasonal menus, brunch plates, and evenings on the terrace — follow along.</p>
+          </div>
+          <div className="insta-grid">
+            {[
+              { src: "/images/french-toast.jpg", alt: "Brioche French toast at Côte Rôtie" },
+              { src: "/images/terrace-day.jpg", alt: "Côte Rôtie garden terrace with white chairs and marble tables" },
+              { src: "/images/shrimp-pasta.jpg", alt: "Shrimp pasta bowl at Côte Rôtie" },
+              { src: "/images/brunch-coffee.jpg", alt: "Brunch plate with coffee at Côte Rôtie" },
+            ].map((img) => (
+              <a key={img.src} href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram">
+                <Image src={img.src} alt={img.alt} width={900} height={900} loading="lazy" />
+              </a>
+            ))}
+          </div>
+          <div className="center" style={{ marginTop: 32 }}>
+            <CtaButton href={site.instagram} icon="instagram" external>
+              Follow on Instagram
+            </CtaButton>
+          </div>
+        </div>
+      </section>
+
+      {/* 10 — Visit / Reserve CTA */}
+      <section className="section reveal-scroll">
         <div className="container">
           <div className="cta-band">
             <p className="kicker" style={{ color: "#e8c9a0" }}>Reservations</p>
@@ -294,11 +370,14 @@ export default function HomePage() {
               on WhatsApp. The restaurant confirms directly.
             </p>
             <ReservationHelper compact />
-            <p style={{ marginTop: 22 }}>
-              <a className="text-link" href={site.mapsUrl} target="_blank" rel="noreferrer" style={{ color: "#e8c9a0" }}>
-                Get directions to Côte Rôtie, Clifton
-              </a>
-            </p>
+            <div className="hero-actions" style={{ justifyContent: "center", marginTop: 24 }}>
+              <CtaButton href={site.mapsUrl} icon="directions" external>
+                Get Directions
+              </CtaButton>
+              <CtaButton href="/visit" icon="visit">
+                Visit Us
+              </CtaButton>
+            </div>
           </div>
         </div>
       </section>
