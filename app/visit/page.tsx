@@ -179,7 +179,9 @@ export default function VisitPage() {
               WhatsApp message.
             </p>
           </div>
-          <ReservationHelper />
+          <div className="visit-reserve-stack">
+            <ReservationHelper />
+          </div>
         </div>
       </section>
 
@@ -196,7 +198,7 @@ export default function VisitPage() {
             <p className="muted" style={{ marginBottom: 24 }}>
               Call ahead so the team can prepare your table — reservations are taken by phone.
             </p>
-            <div className="hero-actions">
+            <div className="hero-actions visit-stack">
               <CtaButton href={site.phoneHref} icon="call">
                 Plan a Gathering
               </CtaButton>
