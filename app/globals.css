@@ -131,9 +131,9 @@ p { margin: 0; }
   line-height: 1; text-decoration: none;
   display: inline-flex; align-items: center; gap: 0.6rem;
   background-color: var(--clr); color: #fff;
-  border-radius: 999px; height: 42px;
+  border-radius: 999px; height: 40px;
   font-family: var(--font-body), "Montserrat", Arial, sans-serif;
-  font-size: 14.5px; font-weight: 700;
+  font-size: 14px; font-weight: 700;
   padding: 0 20px 0 7px; white-space: nowrap; overflow: hidden;
   transition: background-color 0.3s ease; cursor: pointer; border: none;
 }
@@ -149,6 +149,12 @@ p { margin: 0; }
 .cta-btn--light .cta-btn__icon { background-color: var(--red); color: #fff; }
 .cta-btn--light:hover { background-color: var(--red); color: #fff; }
 .cta-btn--light:hover .cta-btn__icon { background-color: #fff; color: var(--red); }
+/* Footer: .site-footer a / a:hover outrank the light variant above
+   (red text on red hover bg = invisible) — re-assert with higher specificity. */
+.site-footer .cta-btn--light { color: var(--charcoal); font-size: 14px; }
+.site-footer .cta-btn--light:hover { color: #fff; background-color: var(--red); }
+.site-footer .cta-btn--light .cta-btn__icon { background-color: var(--red); color: #fff; }
+.site-footer .cta-btn--light:hover .cta-btn__icon { background-color: #fff; color: var(--red); }
 .cta-btn--sm { height: 36px; font-size: 0.82rem; padding: 0 16px 0 6px; gap: 0.5rem; }
 .cta-btn--sm .cta-btn__icon { width: 24px; height: 24px; }
 /* Header: extra-compact animated variant so the header stays slim */
@@ -197,6 +203,15 @@ p { margin: 0; }
 .mobile-nav a { display: block; padding: 10px 4px; font-weight: 600; border-bottom: 1px solid #efe7d8; }
 .mobile-nav a.active { color: var(--red); }
 .mobile-nav .btn { margin-top: 12px; width: 100%; }
+/* Mobile menu CTAs: side-by-side row, proper size (not full-width stacked) */
+.mobile-nav-cta { display: flex; gap: 10px; margin-top: 12px; align-items: stretch; }
+.mobile-nav .cta-btn { border-bottom: none; }
+.mobile-nav-cta .cta-btn {
+  flex: 1 1 0; min-width: 0;
+  height: auto; min-height: 38px;
+  font-size: 13.5px; line-height: 1.25; white-space: normal;
+  padding: 6px 12px 6px 5px; justify-content: flex-start;
+}
 
 /* ---------- Hero (H9: full-photo slideshow, headline left-bottom) ---------- */
 .hero {
@@ -319,10 +334,15 @@ p { margin: 0; }
   color: #fff; font-size: 0.88rem; font-weight: 600; text-align: left;
 }
 .lightbox {
-  position: fixed; inset: 0; z-index: 120; background: rgba(20, 18, 15, 0.94);
+  position: fixed; inset: 0; z-index: 9999; background: rgba(20, 18, 15, 0.94);
   display: grid; place-items: center; padding: 20px;
 }
-.lightbox img { max-width: min(980px, 94vw); max-height: 82vh; width: auto; height: auto; }
+.lightbox-figure { max-width: 94vw; text-align: center; }
+.lightbox img {
+  display: block; margin: 0 auto;
+  width: auto; height: auto;
+  max-width: min(980px, 94vw); max-height: 82vh;
+}
 .lightbox-close {
   position: absolute; top: 18px; right: 18px; background: #fff; color: var(--charcoal);
   border: none; width: 44px; height: 44px; min-width: 44px; min-height: 44px;
@@ -376,6 +396,26 @@ p { margin: 0; }
 .faq-item { background: #fff; border: 1px solid var(--line); padding: 22px 24px; }
 .faq-item h3 { font-size: 1.25rem; margin-bottom: 8px; }
 .faq-item p { color: var(--muted); font-size: 0.98rem; }
+
+/* FAQ dropdown accordion: question row + chevron, one answer open at a time */
+.faq-accordion { display: grid; gap: 12px; max-width: 860px; margin: 0 auto; text-align: left; }
+.faq-acc-item { background: #fff; border: 1px solid var(--line); }
+.faq-acc-btn {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  background: none; border: none; cursor: pointer; padding: 20px 24px;
+  font: inherit; text-align: left; color: inherit;
+}
+.faq-acc-btn h3 { font-size: 1.15rem; }
+.faq-acc-chevron { flex-shrink: 0; color: var(--red); display: grid; place-items: center; transition: transform .3s ease; }
+.faq-acc-item.open .faq-acc-chevron { transform: rotate(180deg); }
+.faq-acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; }
+.faq-acc-item.open .faq-acc-panel { grid-template-rows: 1fr; }
+.faq-acc-panel-inner { overflow: hidden; min-height: 0; }
+.faq-acc-panel p { color: var(--muted); font-size: 0.98rem; padding: 0 24px 22px; }
+
+/* Reviews page: profile links as pill buttons */
+.review-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.review-links .cta-btn { flex: 1 1 auto; }
 
 /* ---------- Reservation helper ---------- */
 .reserve-box { background: #fff; border: 1px solid var(--line); padding: 24px; max-width: 860px; margin: 0 auto; text-align: left; }
@@ -536,7 +576,7 @@ p { margin: 0; }
   .insta-grid { grid-template-columns: 1fr 1fr; }
   .footer-hours { max-width: 340px; margin: 0 auto; }
   .footer-hours p { justify-content: space-between; gap: 14px; }
-  .footer-bottom { justify-content: center; text-align: center; }
+  .footer-bottombar-inner { justify-content: center; text-align: center; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
   .section { padding: 52px 0; }
   .section-tight { padding: 40px 0; }
@@ -561,8 +601,25 @@ p { margin: 0; }
   .hero .tagline { font-size: 1rem; margin-bottom: 22px; }
   .hero-meta { gap: 12px 18px; margin-top: 24px; font-size: 0.88rem; }
   .lead { font-size: 1.02rem; }
-  .cta-btn { height: 40px; font-size: 14px; padding: 0 18px 0 6px; }
+  .cta-btn { height: 38px; font-size: 13.5px; padding: 0 14px 0 5px; }
   .cta-btn__icon { width: 26px; height: 26px; }
+  /* All 2-button pairs stay side-by-side on mobile: equal height, text wraps safely */
+  .hero-actions, .reserve-actions { flex-direction: row; flex-wrap: nowrap; gap: 10px; align-items: stretch; }
+  .hero-actions .cta-btn, .reserve-actions .cta-btn {
+    flex: 1 1 auto; min-width: 0;
+    height: auto; min-height: 38px;
+    white-space: normal; line-height: 1.25;
+    padding-top: 6px; padding-bottom: 6px;
+    justify-content: flex-start;
+  }
+  .hero-actions .cta-btn > span:last-child, .reserve-actions .cta-btn > span:last-child { min-width: 0; }
+  .review-links .cta-btn {
+    flex: 1 1 45%; min-width: 0;
+    height: auto; min-height: 38px;
+    white-space: normal; line-height: 1.25;
+    padding-top: 6px; padding-bottom: 6px;
+    justify-content: flex-start;
+  }
   .cta-btn--sm { height: 36px; font-size: 0.82rem; }
   .cta-btn--sm .cta-btn__icon { width: 24px; height: 24px; }
   .cta-btn--header { height: 36px; font-size: 0.82rem; }
@@ -586,6 +643,8 @@ p { margin: 0; }
   .hours-table td { padding: 10px 14px; }
   .reserve-box { padding: 18px; }
   .faq-item { padding: 18px; }
+  .faq-acc-btn { padding: 16px 18px; }
+  .faq-acc-panel p { padding: 0 18px 18px; }
   .footer-overlay { min-height: 250px; }
   .footer-logo-img { height: 54px; }
   .page-hero { padding: 46px 0 34px; }
@@ -594,17 +653,24 @@ p { margin: 0; }
   .float-stack { bottom: calc(64px + env(safe-area-inset-bottom)); right: 14px; }
   .float-btn--desk { display: none; }
   .back-to-top { width: 42px; height: 42px; }
-  .mobile-nav .cta-btn { display: flex; width: 100%; justify-content: flex-start; }
+  /* Mobile footer: same content/design, clean stacked layout only */
+  .footer-grid { gap: 34px; padding: 40px 0 28px; }
+  .footer-brand { text-align: center; }
+  .footer-logo-img { margin: 0 auto; }
+  .footer-icon-rows { justify-items: center; }
+  .footer-col h3 { text-align: center; }
+  .footer-links { justify-items: center; gap: 4px; }
+  .footer-links a { padding: 6px 4px; min-height: 36px; }
+  .footer-hours { width: 100%; max-width: 360px; margin: 0 auto; }
+  .footer-overlay { min-height: 260px; }
+  .footer-bottombar-inner { flex-direction: column; align-items: center; text-align: center; gap: 6px; }
 }
 @media (max-width: 540px) {
   .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .gallery-item img { height: 155px; }
   .gallery-item figcaption { font-size: 0.78rem; padding: 20px 10px 9px; }
-  .hero-actions { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .hero-actions .cta-btn, .hero-actions .btn { width: auto; max-width: 100%; }
-  .cta-band .hero-actions { align-items: center; }
-  .reserve-actions { flex-direction: column; }
-  .reserve-actions .cta-btn, .reserve-actions .btn { width: 100%; justify-content: flex-start; }
+  /* Button pairs stay side-by-side (row layout set at ≤768px) — no stacking */
+  .hero-actions .cta-btn, .hero-actions .btn { max-width: 100%; }
   .sticky-bar .cta-btn { flex: 1; justify-content: flex-start; min-width: 0; }
   .insta-grid { gap: 10px; }
   .insta-grid img { height: 150px; }

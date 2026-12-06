@@ -98,6 +98,14 @@ export function ChevronUpIcon({ className, size = 20 }: IconProps) {
   );
 }
 
+export function ChevronDownIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2.4} className={className} width={size} height={size}>
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  );
+}
+
 /* ---------- Menu category + search icons (V6.1) ---------- */
 
 export function GridIcon({ className, size = 20 }: IconProps) {

@@ -128,21 +128,17 @@ export default function ReviewsPage() {
               their own words, see photos, and leave your own review after your visit.
               You can also find Côte Rôtie on TripAdvisor.
             </p>
-            <p style={{ marginTop: 14 }}>
-              <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
-                Open our Google profile ↗
-              </a>
-            </p>
-            <p style={{ marginTop: 10 }}>
-              <a href={site.tripadvisor} target="_blank" rel="noreferrer" className="text-link">
-                Côte Rôtie on TripAdvisor ↗
-              </a>
-            </p>
-            <p style={{ marginTop: 10 }}>
-              <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="text-link">
-                Find us on Google Maps ↗
-              </a>
-            </p>
+            <div className="review-links">
+              <CtaButton href={site.googleProfile} icon="reviews" external>
+                Open Google Profile
+              </CtaButton>
+              <CtaButton href={site.tripadvisor} icon="reviews" external>
+                TripAdvisor Reviews
+              </CtaButton>
+              <CtaButton href={site.mapsUrl} icon="directions" external>
+                Find us on Google Maps
+              </CtaButton>
+            </div>
           </article>
         </div>
       </section>

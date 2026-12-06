@@ -83,7 +83,7 @@ export default function Header() {
           {links.map((l) => (
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
-          <div style={{ marginTop: 12, display: "grid", gap: 10 }}>
+          <div className="mobile-nav-cta">
             <CtaButton href={site.phoneHref} icon="call" small>
               Call to Reserve — {site.phoneDisplay}
             </CtaButton>

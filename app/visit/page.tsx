@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ReservationHelper from "@/components/ReservationHelper";
+import FaqAccordion from "@/components/FaqAccordion";
 import CtaButton from "@/components/CtaButton";
 import { FacebookIcon, InstagramIcon, MapPinIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
@@ -224,14 +225,7 @@ export default function VisitPage() {
             <h2 style={{ fontSize: "2rem" }}>Questions, answered</h2>
             <div className="rule" />
           </div>
-          <div className="faq-list">
-            {faqs.map((f) => (
-              <article className="faq-item" key={f.question}>
-                <h3>{f.question}</h3>
-                <p>{f.answer}</p>
-              </article>
-            ))}
-          </div>
+          <FaqAccordion faqs={faqs} />
         </div>
       </section>
 
