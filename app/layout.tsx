@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     template: "%s | Côte Rôtie Karachi",
   },
   description:
-    "Côte Rôtie is a modern French bistro in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2,316 Google reviews. Call to reserve.",
+    "Côte Rôtie is a modern French bistro in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2K+ Google reviews. Call to reserve.",
   keywords: [
     "Côte Rôtie",
     "French restaurant Clifton Karachi",

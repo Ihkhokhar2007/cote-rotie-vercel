@@ -4,6 +4,8 @@ export const site = {
   motto: "Where passion meets purpose…",
   rating: 4.3,
   reviewCount: 2316,
+  // Modern short form for all visible text (exact count stays in schema only).
+  reviewCountLabel: "2K+",
   address: "Alliance Francaise, Plot/St-1, Block 8, Kehkashan, Clifton, Karachi, Pakistan",
   phoneDisplay: "+92 316 2882880",
   phoneHref: "tel:+923162882880",
@@ -28,7 +30,13 @@ export const site = {
     { day: "Saturday", time: "11:30 AM – 12:00 AM" },
     { day: "Sunday", time: "11:30 AM – 11:30 PM" },
   ],
-  heroImage: "/images/terrace-day.jpg",
+  heroImage: "/images/terrace-night.jpg",
+  // H9 hero slideshow (auto-rotate 5s, crossfade) — real listing photos.
+  heroImages: [
+    { src: "/images/terrace-night.jpg", alt: "Côte Rôtie terrace at night with fairy lights" },
+    { src: "/images/terrace-day.jpg", alt: "Côte Rôtie garden terrace with white chairs and marble tables" },
+    { src: "/images/interior-bicycle.jpg", alt: "Inside Côte Rôtie — counter with bicycle on the wall" },
+  ],
 };
 
 export type GalleryGroup = "Terrace" | "Interior" | "Food" | "Brunch & Details";

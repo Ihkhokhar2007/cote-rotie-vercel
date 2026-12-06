@@ -98,6 +98,125 @@ export function ChevronUpIcon({ className, size = 20 }: IconProps) {
   );
 }
 
+/* ---------- Menu category + search icons (V6.1) ---------- */
+
+export function GridIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <rect x="3" y="3" width="7" height="7" rx="1" />
+      <rect x="14" y="3" width="7" height="7" rx="1" />
+      <rect x="3" y="14" width="7" height="7" rx="1" />
+      <rect x="14" y="14" width="7" height="7" rx="1" />
+    </svg>
+  );
+}
+
+export function ClocheIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M3 17h18" />
+      <path d="M4 17a8 8 0 0 1 16 0" />
+      <path d="M12 9V7" />
+      <circle cx="12" cy="6" r="1" />
+      <path d="M2 21h20" />
+    </svg>
+  );
+}
+
+export function LeafIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+    </svg>
+  );
+}
+
+export function SandwichIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M3 8.5 12 4l9 4.5" />
+      <path d="M4 12h16" />
+      <path d="M3 15.5 12 20l9-4.5" />
+      <path d="M7 12c1 1.2 2 1.2 3 0s2-1.2 3 0 2 1.2 3 0" />
+    </svg>
+  );
+}
+
+export function PastaIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M4 13h16a8 8 0 0 1-16 0Z" />
+      <path d="M8 13c0-2 1-2 1-4M12 13c0-2 1-2 1-4M16 13c0-2 1-2 1-4" />
+      <path d="M7 6c1.5-1 3.5-1 5 0" />
+    </svg>
+  );
+}
+
+export function ToastIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M5 8a4 4 0 0 1 2-3.5A5 5 0 0 1 12 3a5 5 0 0 1 5 1.5A4 4 0 0 1 19 8v11a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1Z" />
+    </svg>
+  );
+}
+
+export function BreadIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M4 10a8 5 0 0 1 16 0c0 2-1 3-2 4v5a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-5c-1-1-2-2-2-4Z" />
+      <path d="M9 9l1.5 2M13.5 9 15 11" />
+    </svg>
+  );
+}
+
+export function FriesIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M6 3v8M10 3v8M14 3v8M18 3v8" />
+      <path d="M5 11h14l-1.5 9a1 1 0 0 1-1 .9h-9A1 1 0 0 1 6.5 20Z" />
+    </svg>
+  );
+}
+
+export function CupIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M6 3h12l-1.2 17a1 1 0 0 1-1 .9H8.2a1 1 0 0 1-1-.9Z" />
+      <path d="M6.5 9h11" />
+    </svg>
+  );
+}
+
+export function CoffeeIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+      <path d="M7 2v2M11 2v2" />
+    </svg>
+  );
+}
+
+export function GlassIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} className={className} width={size} height={size}>
+      <path d="M5 3h14l-1.5 18a1 1 0 0 1-1 .9h-9A1 1 0 0 1 6.5 21Z" />
+      <path d="M13 3l2.5-1" />
+      <path d="M6.2 10h11.6" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ className, size = 20 }: IconProps) {
+  return (
+    <svg {...base} strokeWidth={2} className={className} width={size} height={size}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.3-4.3" />
+    </svg>
+  );
+}
+
 export function WhatsAppIcon({ className, size = 20 }: IconProps) {
   return (
     <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

@@ -182,7 +182,7 @@ export default function VisitPage() {
             <a className="profile-card" href={site.mapsUrl} target="_blank" rel="noreferrer">
               <MapPinIcon size={24} />
               <strong>Google Maps</strong>
-              <span>★ {site.rating} · {site.reviewCount.toLocaleString()} reviews · Directions</span>
+              <span>★ {site.rating} · {site.reviewCountLabel} reviews · Directions</span>
               <span className="profile-cta">Open in Maps ↗</span>
             </a>
           </div>

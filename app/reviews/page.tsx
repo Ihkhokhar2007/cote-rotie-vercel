@@ -4,13 +4,13 @@ import CtaButton from "@/components/CtaButton";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Reviews | Côte Rôtie Karachi — 4.3 from 2,316 Google Reviews" },
+  title: { absolute: "Reviews | Côte Rôtie Karachi — 4.3 from 2K+ Google Reviews" },
   description:
-    "Côte Rôtie Clifton is rated 4.3 from 2,316 Google reviews. See the rating breakdown and what guests mention most.",
+    "Côte Rôtie Clifton is rated 4.3 from 2K+ Google reviews. See the rating breakdown and what guests mention most.",
   alternates: { canonical: "/reviews" },
   openGraph: {
     title: "Reviews | Côte Rôtie Karachi",
-    description: "Rated 4.3 from 2,316 Google reviews — see the breakdown and what guests mention.",
+    description: "Rated 4.3 from 2K+ Google reviews — see the breakdown and what guests mention.",
     url: "/reviews",
     images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Guest reviews for Côte Rôtie, Clifton Karachi" }],
   },
@@ -53,7 +53,7 @@ export default function ReviewsPage() {
           <p className="eyebrow">Reviews</p>
           <h1>What Karachi says about Côte Rôtie</h1>
           <p>
-            Rated {site.rating} from {site.reviewCount.toLocaleString()} Google reviews — here is
+            Rated {site.rating} from {site.reviewCountLabel} Google reviews — here is
             the breakdown, and what guests mention most. Read every review in full on our
             Google profile.
           </p>
@@ -66,13 +66,13 @@ export default function ReviewsPage() {
           <div className="rating-hero" style={{ marginBottom: 44 }}>
             <div className="rating-big">{site.rating}</div>
             <div className="stars" aria-label="Rated 4.3 out of 5">★★★★☆</div>
-            <p className="muted">{site.reviewCount.toLocaleString()} Google reviews · Clifton, Karachi</p>
+            <p className="muted">{site.reviewCountLabel} Google reviews · Clifton, Karachi</p>
           </div>
 
           <div className="grid-2" style={{ alignItems: "stretch", gap: 26 }}>
             <article className="theme-card">
               <h3>Rating breakdown</h3>
-              <p style={{ marginBottom: 16 }}>From {total.toLocaleString()} Google reviews:</p>
+              <p style={{ marginBottom: 16 }}>From {site.reviewCountLabel} Google reviews:</p>
               <div className="rating-bars">
                 {breakdown.map((b) => (
                   <div className="rating-bar-row" key={b.stars}>
@@ -85,8 +85,7 @@ export default function ReviewsPage() {
                 ))}
               </div>
               <p style={{ marginTop: 14 }}>
-                {(1311 + 599).toLocaleString()} of {total.toLocaleString()} guests rate Côte Rôtie
-                four stars or above.
+                Most guests rate Côte Rôtie four stars or above.
               </p>
             </article>
             <article className="theme-card">

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import CtaButton from "@/components/CtaButton";
-import { FacebookIcon, InstagramIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import { CompassIcon, FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
 
 const links = [
   { href: "/", label: "Home" },
@@ -37,12 +37,12 @@ export default function Header() {
       <div className="top-bar">
         <div className="container top-bar-inner">
           <span className="top-bar-left">
-            <MapPinIcon size={15} /> Clifton, Karachi · Open today from 12:00 PM
+            <CompassIcon size={15} /> Clifton, Karachi · Open today from 12:00 PM
           </span>
           <span className="top-bar-social">
             <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon size={16} /></a>
             <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={16} /></a>
-            <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><MapPinIcon size={16} /></a>
+            <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><CompassIcon size={16} /></a>
             <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={16} /></a>
             <a href={site.emailHref} aria-label="Email us"><MailIcon size={16} /></a>
             <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={16} /></a>
@@ -66,12 +66,12 @@ export default function Header() {
             ))}
           </nav>
           <div className="header-cta">
-            <a className="btn btn-primary btn-sm" href={site.phoneHref}>
-              <PhoneIcon size={15} /> Call to Reserve
-            </a>
-            <a className="btn btn-outline btn-sm" href={site.whatsappHref} target="_blank" rel="noreferrer">
+            <CtaButton href={site.phoneHref} icon="call" small className="cta-btn--header">
+              Call to Reserve
+            </CtaButton>
+            <CtaButton href={site.whatsappHref} icon="whatsapp" external small className="cta-btn--header">
               WhatsApp
-            </a>
+            </CtaButton>
             <button
               className="menu-toggle"
               aria-label="Toggle menu"
@@ -87,10 +87,10 @@ export default function Header() {
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
           <div style={{ marginTop: 12, display: "grid", gap: 10 }}>
-            <CtaButton href={site.phoneHref} icon="call">
+            <CtaButton href={site.phoneHref} icon="call" small>
               Call to Reserve — {site.phoneDisplay}
             </CtaButton>
-            <CtaButton href={site.whatsappHref} icon="whatsapp" external>
+            <CtaButton href={site.whatsappHref} icon="whatsapp" external small>
               Message on WhatsApp
             </CtaButton>
           </div>

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ReservationHelper from "@/components/ReservationHelper";
 import CtaButton from "@/components/CtaButton";
+import HeroSlideshow from "@/components/HeroSlideshow";
 import { site } from "@/lib/site";
 import { formatPrice, menuItems } from "@/lib/menu";
 
 export const metadata: Metadata = {
   title: { absolute: "Côte Rôtie — French Restaurant in Clifton, Karachi" },
   description:
-    "Côte Rôtie is a modern French restaurant in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2,316 Google reviews. Call to reserve.",
+    "Côte Rôtie is a modern French restaurant in Clifton, Karachi. French classics and global favorites, terrace dining, weekend brunch. Rated 4.3 from 2K+ Google reviews. Call to reserve.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Côte Rôtie — French Restaurant in Clifton, Karachi",
@@ -40,25 +41,15 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1 — Hero */}
-      <section className="hero">
-        <Image
-          className="hero-img"
-          src={site.heroImage}
-          alt="Côte Rôtie garden terrace with white chairs and marble tables"
-          width={1600}
-          height={1200}
-          priority
-          fetchPriority="high"
-        />
-        <div className="container">
+      {/* 1 — Hero (H9: full-photo slideshow, headline left-bottom) */}
+      <section className="hero hero-h9">
+        <HeroSlideshow />
+        <div className="container hero-h9-wrap">
           <div className="hero-content reveal">
-            <p className="kicker">Côte Rôtie · Clifton, Karachi</p>
+            <p className="kicker hero-kicker">Côte Rôtie · Clifton, Karachi</p>
             <h1>French classics, served on a Karachi terrace.</h1>
             <p className="tagline">
-              {site.tagline} Inside Alliance Française, Côte Rôtie pairs a calm garden terrace
-              with the dishes regulars return for — the CR French Burger, fish &amp; chips,
-              shrimp scampi linguine, and slow weekend brunch.
+              Modern bistro inside Alliance Française — by Chef Faheem Jaffer, since 2015.
             </p>
             <div className="hero-actions">
               <CtaButton href={site.phoneHref} icon="call">
@@ -68,11 +59,11 @@ export default function HomePage() {
                 View Menu
               </CtaButton>
             </div>
-            <div className="hero-meta">
-              <span><strong>★ {site.rating}</strong> · {site.reviewCount.toLocaleString()} Google reviews</span>
+            <p className="hero-meta">
+              <span><strong>★ {site.rating}</strong> · {site.reviewCountLabel} Google reviews</span>
               <span>Open today from 12:00 PM</span>
               <span>Brunch on weekends</span>
-            </div>
+            </p>
           </div>
         </div>
       </section>
@@ -301,7 +292,7 @@ export default function HomePage() {
             <p className="eyebrow">Guest Reviews</p>
             <p className="rating-big">{site.rating}</p>
             <p className="stars" aria-label="Rated 4.3 out of 5">★★★★☆</p>
-            <p className="muted">{site.reviewCount.toLocaleString()} Google reviews</p>
+            <p className="muted">{site.reviewCountLabel} Google reviews</p>
             <div className="hero-actions" style={{ justifyContent: "center", marginTop: 20 }}>
               <CtaButton href="/reviews" icon="reviews">
                 What Guests Say

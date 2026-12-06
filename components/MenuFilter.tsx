@@ -1,9 +1,41 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ComponentType } from "react";
 import { categories, formatPrice, menuItems, type MenuCategory, type MenuItem } from "@/lib/menu";
+import {
+  BreadIcon,
+  ClocheIcon,
+  CoffeeIcon,
+  CupIcon,
+  ForkKnifeIcon,
+  FriesIcon,
+  GlassIcon,
+  GridIcon,
+  LeafIcon,
+  PastaIcon,
+  SandwichIcon,
+  SearchIcon,
+  ToastIcon,
+} from "@/components/SocialIcons";
 
 type Filter = "All" | MenuCategory;
+
+type IconComp = ComponentType<{ className?: string; size?: number }>;
+
+const categoryIcons: Record<Filter, IconComp> = {
+  All: GridIcon,
+  Starters: ClocheIcon,
+  Salads: LeafIcon,
+  Sandwiches: SandwichIcon,
+  Tartines: ToastIcon,
+  Mains: ForkKnifeIcon,
+  Pasta: PastaIcon,
+  Sides: FriesIcon,
+  Beverages: CupIcon,
+  "Coffee & Tea": CoffeeIcon,
+  "Juices & Shakes": GlassIcon,
+  Breads: BreadIcon,
+};
 
 function MenuItemRow({ item }: { item: MenuItem }) {
   return (
@@ -38,13 +70,16 @@ export default function MenuFilter() {
     <div>
       <div className="menu-search">
         <label htmlFor="menu-search-input" className="sr-only">Search the menu</label>
-        <input
-          id="menu-search-input"
-          type="search"
-          placeholder="Search dishes — try steak, prawn, brunch…"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
+        <span className="menu-search-field">
+          <SearchIcon size={18} className="menu-search-icon" />
+          <input
+            id="menu-search-input"
+            type="search"
+            placeholder="Search dishes — try steak, prawn, brunch…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+        </span>
         {query && (
           <button type="button" className="filter-btn" onClick={() => setQuery("")}>
             Clear
@@ -52,16 +87,20 @@ export default function MenuFilter() {
         )}
       </div>
       <div className="filters" role="tablist" aria-label="Menu categories">
-        {categories.map((c) => (
-          <button
-            key={c}
-            className={`filter-btn${filter === c ? " active" : ""}`}
-            onClick={() => setFilter(c)}
-            aria-pressed={filter === c}
-          >
-            {c}
-          </button>
-        ))}
+        {categories.map((c) => {
+          const Icon = categoryIcons[c];
+          return (
+            <button
+              key={c}
+              className={`filter-btn${filter === c ? " active" : ""}`}
+              onClick={() => setFilter(c)}
+              aria-pressed={filter === c}
+            >
+              <Icon size={15} />
+              {c}
+            </button>
+          );
+        })}
       </div>
       <p className="muted menu-count" aria-live="polite">
         {items.length} {items.length === 1 ? "dish" : "dishes"}

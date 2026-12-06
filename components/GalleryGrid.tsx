@@ -70,8 +70,8 @@ export default function GalleryGrid() {
             <Image
               src={galleryImages[selected].src}
               alt={galleryImages[selected].alt}
-              width={1600}
-              height={1200}
+              width={1200}
+              height={900}
             />
             <p className="lightbox-caption">
               {galleryImages[selected].caption}
