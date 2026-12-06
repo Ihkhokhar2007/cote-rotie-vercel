@@ -291,7 +291,7 @@ export default function HomePage() {
             <p className="rating-big">{site.rating}</p>
             <p className="stars" aria-label="Rated 4.3 out of 5">★★★★☆</p>
             <p className="muted">{site.reviewCountLabel} Google reviews</p>
-            <div className="hero-actions" style={{ justifyContent: "center", marginTop: 20 }}>
+            <div className="hero-actions home-stack" style={{ justifyContent: "center", marginTop: 20 }}>
               <CtaButton href="/reviews" icon="reviews">
                 What Guests Say
               </CtaButton>
