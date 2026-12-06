@@ -63,7 +63,6 @@ export default function HomePage() {
             <p className="hero-meta">
               <span><strong>★ {site.rating}</strong> · {site.reviewCountLabel} Google reviews</span>
               <OpenNow />
-              <span>Brunch on weekends</span>
             </p>
           </div>
         </div>
