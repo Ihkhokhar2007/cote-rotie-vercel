@@ -686,7 +686,7 @@ p { margin: 0; }
   }
   .hero-actions .cta-btn > span:last-child, .reserve-actions .cta-btn > span:last-child { min-width: 0; }
   .review-links .cta-btn {
-    flex: 1 1 45%; min-width: 0;
+    flex: 1 1 100%; min-width: 0;
     height: auto; min-height: 38px;
     white-space: normal; line-height: 1.25;
     padding-top: 6px; padding-bottom: 6px;
