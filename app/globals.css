@@ -753,6 +753,22 @@ p { margin: 0; }
     white-space: nowrap; justify-content: flex-start;
     padding-top: 0; padding-bottom: 0;
   }
+  /* Homepage: reservation + directions button pairs stack on mobile.
+     Font scales with viewport so the long Call label never clips
+     inside the narrower CTA band. */
+  .home-stack { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .home-stack .cta-btn {
+    width: 100%; flex: none; height: 40px; min-height: 40px;
+    white-space: nowrap; justify-content: flex-start;
+    padding-top: 0; padding-bottom: 0;
+  }
+  .home-reserve-stack .reserve-actions { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+  .home-reserve-stack .reserve-actions .cta-btn {
+    width: 100%; flex: none; height: 40px; min-height: 40px;
+    white-space: nowrap; justify-content: flex-start;
+    padding: 0 10px 0 4px; gap: 7px;
+    font-size: clamp(11px, 3.2vw, 13.5px);
+  }
 }
 @media (max-width: 540px) {
   .gallery-grid { grid-template-columns: 1fr 1fr; gap: 10px; }

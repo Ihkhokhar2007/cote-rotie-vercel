@@ -63,7 +63,6 @@ export default function HomePage() {
             <p className="hero-meta">
               <span><strong>★ {site.rating}</strong> · {site.reviewCountLabel} Google reviews</span>
               <OpenNow />
-              <span>Brunch on weekends</span>
             </p>
           </div>
         </div>
@@ -359,8 +358,10 @@ export default function HomePage() {
               Call {site.phoneDisplay} to book — or prepare your details below and send them
               on WhatsApp. The restaurant confirms directly.
             </p>
-            <ReservationHelper compact />
-            <div className="hero-actions" style={{ justifyContent: "center", marginTop: 24 }}>
+            <div className="home-reserve-stack">
+              <ReservationHelper compact />
+            </div>
+            <div className="hero-actions home-stack" style={{ justifyContent: "center", marginTop: 24 }}>
               <CtaButton href={site.mapsUrl} icon="directions" external>
                 Get Directions
               </CtaButton>
