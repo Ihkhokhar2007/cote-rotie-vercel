@@ -27,6 +27,7 @@ export function restaurantSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Restaurant",
+    "@id": `${siteUrl}/#restaurant`,
     name: site.name,
     description: site.tagline,
     url: siteUrl,

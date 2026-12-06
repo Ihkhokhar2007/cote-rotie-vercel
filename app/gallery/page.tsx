@@ -39,7 +39,7 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      {/* 3 — Terrace evenings feature */}
+      {/* 3 — Terrace evenings feature (expanded) */}
       <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container grid-2">
           <div className="img-frame">
@@ -60,9 +60,13 @@ export default function GalleryPage() {
               room — fairy lights overhead, marble tables, and French classics served under
               the open sky.
             </p>
-            <p className="muted" style={{ marginBottom: 26 }}>
+            <p className="muted" style={{ marginBottom: 14 }}>
               Evenings are made for long dinners: steak Montreal, crispy sea bass, and a
               second coffee while the terrace settles in for the night.
+            </p>
+            <p className="muted" style={{ marginBottom: 26 }}>
+              By day the same terrace hosts quiet lunches and weekend brunch from 11:30 AM —
+              white chairs, marble tables, and the brick wall corner in the shade.
             </p>
             <div className="hero-actions">
               <CtaButton href="/menu" icon="menu">
@@ -74,9 +78,89 @@ export default function GalleryPage() {
             </div>
           </div>
         </div>
+        <div className="container" style={{ marginTop: 32 }}>
+          <div className="grid-3">
+            {[
+              { src: "/images/terrace-day.jpg", alt: "Côte Rôtie garden terrace with white chairs and marble tables", caption: "The garden terrace" },
+              { src: "/images/terrace-seating.jpg", alt: "Outdoor terrace seating at Côte Rôtie", caption: "Outdoor seating" },
+              { src: "/images/brick-lantern.jpg", alt: "Brick wall with lantern and plants at Côte Rôtie", caption: "The brick wall corner" },
+            ].map((img) => (
+              <figure className="signature" key={img.src}>
+                <div className="signature-img">
+                  <Image src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" />
+                </div>
+                <figcaption className="muted" style={{ marginTop: 10, fontSize: "0.92rem" }}>{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
-      {/* 4 — CTA */}
+      {/* 4 — Food close-ups */}
+      <section className="section-tight reveal-scroll signatures-band">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 32 }}>
+            <p className="eyebrow">From the Kitchen</p>
+            <h2 style={{ fontSize: "2rem" }}>Plates, up close</h2>
+            <div className="rule" />
+          </div>
+          <div className="grid-3">
+            {[
+              { src: "/images/french-burger.jpg", alt: "CR French Burger at Côte Rôtie", caption: "CR French Burger" },
+              { src: "/images/shrimp-pasta.jpg", alt: "Shrimp pasta bowl at Côte Rôtie", caption: "Shrimp pasta" },
+              { src: "/images/steak-plate.jpg", alt: "Grilled plate served at Côte Rôtie", caption: "From the grill" },
+              { src: "/images/fish-chips.jpg", alt: "Fish and chips at Côte Rôtie", caption: "Fish & chips" },
+              { src: "/images/pizza.jpg", alt: "Mushroom cheese pizza at Côte Rôtie", caption: "Pizza, made to order" },
+              { src: "/images/salad.jpg", alt: "Fresh salad at Côte Rôtie", caption: "Fresh salads" },
+            ].map((img) => (
+              <figure className="signature" key={img.src}>
+                <div className="signature-img">
+                  <Image src={img.src} alt={img.alt} width={1200} height={900} loading="lazy" />
+                </div>
+                <figcaption className="muted" style={{ marginTop: 10, fontSize: "0.92rem" }}>{img.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5 — Brunch & details */}
+      <section className="section reveal-scroll">
+        <div className="container grid-2">
+          <div>
+            <p className="eyebrow">Brunch &amp; Details</p>
+            <h2 style={{ fontSize: "2.2rem", marginBottom: 16 }}>Weekends, slowly</h2>
+            <div className="rule" />
+            <p className="muted" style={{ marginBottom: 14 }}>
+              Weekend brunch from 11:30 AM — brioche French toast, the French omelette with
+              Gruyère, fresh juices, smoothies, and coffee from the espresso bar.
+            </p>
+            <p className="muted" style={{ marginBottom: 26 }}>
+              Small details carry the bistro: the CR napkin on marble, the printed lunch menu,
+              and the bicycle on the interior wall.
+            </p>
+            <div className="hero-actions">
+              <CtaButton href="/menu" icon="menu">
+                See the Menu
+              </CtaButton>
+              <CtaButton href={site.phoneHref} icon="call">
+                Call to Reserve
+              </CtaButton>
+            </div>
+          </div>
+          <div className="img-frame">
+            <Image
+              src="/images/french-toast.jpg"
+              alt="Brioche French toast at Côte Rôtie"
+              width={1600}
+              height={1200}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — CTA */}
       <section className="section-tight reveal-scroll signatures-band">
         <div className="container center">
           <p className="eyebrow">Visit</p>

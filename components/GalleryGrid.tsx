@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { galleryGroups, galleryImages } from "@/lib/site";
 
 export default function GalleryGrid() {
   const [selected, setSelected] = useState<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
 
   const close = useCallback(() => setSelected(null), []);
   const step = useCallback(
@@ -28,6 +29,18 @@ export default function GalleryGrid() {
       document.body.style.overflow = "";
     };
   }, [selected, close, step]);
+
+  // Swipe left/right to move between photos without closing the lightbox.
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 40) return;
+    step(dx < 0 ? 1 : -1);
+  };
 
   return (
     <>
@@ -60,18 +73,29 @@ export default function GalleryGrid() {
       ))}
 
       {selected !== null && (
-        <div className="lightbox" role="dialog" aria-modal="true" aria-label={galleryImages[selected].caption} onClick={close}>
+        <div
+          className="lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={galleryImages[selected].caption}
+          onClick={close}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+        >
           <button className="lightbox-close" aria-label="Close photo" onClick={close}>
             ✕
           </button>
           <button className="lightbox-nav prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); step(-1); }}>‹</button>
           <button className="lightbox-nav next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); step(1); }}>›</button>
           <div onClick={(e) => e.stopPropagation()}>
-            <Image
+            {/* Plain eager <img>: displays immediately on first open (next/image
+                optimization caused a blank first-open on the live site). */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
               src={galleryImages[selected].src}
               alt={galleryImages[selected].alt}
-              width={1200}
-              height={900}
+              loading="eager"
+              fetchPriority="high"
             />
             <p className="lightbox-caption">
               {galleryImages[selected].caption}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import ReservationHelper from "@/components/ReservationHelper";
 import CtaButton from "@/components/CtaButton";
 import { FacebookIcon, InstagramIcon, MapPinIcon } from "@/components/SocialIcons";
@@ -48,6 +49,11 @@ const faqs: FaqItem[] = [
     question: "Is Côte Rôtie good for groups and families?",
     answer:
       "Yes — Côte Rôtie is good for groups and kids, with terrace and banquet-style seating for larger tables. Call ahead so the team can prepare your table.",
+  },
+  {
+    question: "Is there outdoor seating?",
+    answer:
+      "Yes — the leafy garden terrace with white chairs and marble tables is Côte Rôtie's signature setting, open for lunch, brunch, and evenings under the fairy lights.",
   },
 ];
 
@@ -125,7 +131,43 @@ export default function VisitPage() {
         </div>
       </section>
 
-      {/* 3 — Reserve */}
+      {/* 3 — Getting There */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container grid-2">
+          <div className="img-frame">
+            <Image
+              src="/images/terrace-seating.jpg"
+              alt="Outdoor terrace seating at Côte Rôtie"
+              width={1600}
+              height={1200}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Getting There</p>
+            <h2 style={{ fontSize: "2rem", marginBottom: 14 }}>Inside Alliance Française, Clifton</h2>
+            <p className="muted" style={{ marginBottom: 14 }}>
+              Côte Rôtie sits inside <strong>Alliance Française de Karachi</strong>, Plot/St-1,
+              Block 8, Kehkashan, Clifton — look for the leafy terrace with white chairs and
+              marble tables.
+            </p>
+            <p className="muted" style={{ marginBottom: 24 }}>
+              Free street parking is available nearby, and the entrance and seating are
+              wheelchair-accessible. Tap below for turn-by-turn directions on Google Maps.
+            </p>
+            <div className="hero-actions">
+              <CtaButton href={site.mapsUrl} icon="directions" external>
+                Get Directions
+              </CtaButton>
+              <CtaButton href={site.googleProfile} icon="visit" external>
+                Google Business Profile
+              </CtaButton>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4 — Reserve */}
       <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="center" style={{ marginBottom: 24 }}>
@@ -140,7 +182,41 @@ export default function VisitPage() {
         </div>
       </section>
 
-      {/* 4 — FAQ */}
+      {/* 5 — Private Events */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container grid-2">
+          <div>
+            <p className="eyebrow">Private Events</p>
+            <h2 style={{ fontSize: "2rem", marginBottom: 14 }}>Group tables &amp; gatherings</h2>
+            <p className="muted" style={{ marginBottom: 14 }}>
+              The terrace and banquet-style seating suit family gatherings, birthdays, and
+              larger tables. Côte Rôtie is good for groups and kids.
+            </p>
+            <p className="muted" style={{ marginBottom: 24 }}>
+              Call ahead so the team can prepare your table — reservations are taken by phone.
+            </p>
+            <div className="hero-actions">
+              <CtaButton href={site.phoneHref} icon="call">
+                Plan a Gathering
+              </CtaButton>
+              <CtaButton href={site.whatsappHref} icon="whatsapp" external>
+                Message on WhatsApp
+              </CtaButton>
+            </div>
+          </div>
+          <div className="img-frame">
+            <Image
+              src="/images/banquet.jpg"
+              alt="Long banquet table with string lights at Côte Rôtie"
+              width={1600}
+              height={1200}
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — FAQ */}
       <section className="section-tight reveal-scroll signatures-band">
         <div className="container">
           <div className="center" style={{ marginBottom: 26 }}>
@@ -159,7 +235,7 @@ export default function VisitPage() {
         </div>
       </section>
 
-      {/* 5 — Follow & find us */}
+      {/* 7 — Follow & find us */}
       <section className="section reveal-scroll">
         <div className="container">
           <div className="center" style={{ marginBottom: 24 }}>

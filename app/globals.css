@@ -83,7 +83,7 @@ p { margin: 0; }
 .site-header.scrolled { box-shadow: 0 8px 28px rgba(28,26,23,.10); }
 .site-header.scrolled .header-inner { padding: 8px 0; }
 .top-bar { background: var(--charcoal); color: #e3d8c0; font-size: 0.85rem; }
-.top-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 7px 0; }
+.top-bar-inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 6px 0; min-height: 36px; }
 .top-bar-left { display: inline-flex; align-items: center; gap: 7px; }
 .top-bar-social { display: inline-flex; gap: 16px; align-items: center; }
 .top-bar-social a { color: #e3d8c0; display: inline-flex; transition: color .2s ease; }
@@ -144,6 +144,11 @@ p { margin: 0; }
 }
 .cta-btn:hover { background-color: var(--charcoal); }
 .cta-btn:hover .cta-btn__icon { color: var(--charcoal); }
+/* Light variant: white pill for dark/photo backgrounds (footer Visit Us card) */
+.cta-btn--light { background-color: #fff; color: var(--charcoal); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+.cta-btn--light .cta-btn__icon { background-color: var(--red); color: #fff; }
+.cta-btn--light:hover { background-color: var(--red); color: #fff; }
+.cta-btn--light:hover .cta-btn__icon { background-color: #fff; color: var(--red); }
 .cta-btn--sm { height: 36px; font-size: 0.82rem; padding: 0 16px 0 6px; gap: 0.5rem; }
 .cta-btn--sm .cta-btn__icon { width: 24px; height: 24px; }
 /* Header: extra-compact animated variant so the header stays slim */
@@ -209,9 +214,9 @@ p { margin: 0; }
   background: linear-gradient(90deg, rgba(28,26,23,.82) 0%, rgba(28,26,23,.45) 55%, rgba(28,26,23,.05) 100%);
 }
 .hero-h9-wrap { position: relative; z-index: 2; }
-.hero-content { position: relative; z-index: 2; padding: 64px 0; max-width: 760px; }
+.hero-content { position: relative; z-index: 2; padding: 64px 0; max-width: 980px; }
 .hero-kicker { color: #e8b4b8; }
-.hero h1 { color: #fff; font-size: clamp(2.6rem, 6vw, 4.75rem); max-width: 720px; margin: 16px 0; }
+.hero h1 { color: #fff; font-size: clamp(2.3rem, 3.7vw, 3.3rem); margin: 16px 0; }
 .hero .tagline { font-size: 1rem; line-height: 1.7; color: #f0e9da; max-width: 540px; margin-bottom: 26px; }
 .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .hero-meta { display: flex; gap: 26px; flex-wrap: wrap; margin-top: 22px; font-size: 0.875rem; color: #f0e9da; }
@@ -482,14 +487,42 @@ p { margin: 0; }
 .sk-card { height: 220px; margin-bottom: 0; }
 @keyframes skPulse { from { background-position: 120% 0; } to { background-position: -80% 0; } }
 
-/* ---------- Back to top ---------- */
+/* ---------- Floating stack (desktop: Call / WhatsApp / Back-to-top) ---------- */
+.float-stack {
+  position: fixed; right: 18px; bottom: 24px; z-index: 70;
+  display: flex; flex-direction: column; gap: 10px; align-items: center;
+}
+.float-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; text-decoration: none;
+  box-shadow: 0 12px 30px rgba(28,26,23,.28);
+  transition: background-color .2s ease, transform .2s ease;
+}
+.float-btn:hover { transform: translateY(-2px); }
+.float-btn--call { background: var(--red); }
+.float-btn--call:hover { background: var(--red-2); }
+.float-btn--whatsapp { background: #1faa55; }
+.float-btn--whatsapp:hover { background: #178a44; }
+.float-btn:hover svg { animation: ctaShake 0.5s ease; }
 .back-to-top {
-  position: fixed; right: 18px; bottom: 24px; z-index: 70; width: 46px; height: 46px; border-radius: 50%;
-  border: none; background: var(--red); color: #fff; cursor: pointer;
+  width: 44px; height: 44px; border-radius: 50%;
+  border: none; background: var(--charcoal); color: #fff; cursor: pointer;
   display: grid; place-items: center;
   box-shadow: 0 12px 30px rgba(28,26,23,.28); transition: background-color .2s ease;
 }
 .back-to-top:hover { background: var(--red-2); }
+
+/* ---------- Open Now live status pill ---------- */
+.open-now {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px; padding: 4px 12px; font-size: 0.82rem; font-weight: 700; color: #fff;
+  white-space: nowrap;
+}
+.open-now .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.open-now.is-open .dot { background: #35d07f; box-shadow: 0 0 0 3px rgba(53,208,127,.25); }
+.open-now.is-closed .dot { background: #ff6b5e; box-shadow: 0 0 0 3px rgba(255,107,94,.25); }
+.top-bar .open-now { background: transparent; border: none; padding: 0; font-size: 0.82rem; color: #e3d8c0; }
 
 @media (max-width: 900px) {
   .nav, .header-cta .cta-btn--whatsapp { display: none; }
@@ -509,6 +542,7 @@ p { margin: 0; }
   .section-tight { padding: 40px 0; }
   .hero-content { padding: 76px 0 64px; }
   .sticky-bar { display: flex; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); gap: 8px; }
+  .sticky-bar .cta-btn { height: 40px; font-size: 14px; }
   .cta-band { padding: 36px 20px; }
   .reserve-grid { grid-template-columns: 1fr 1fr; }
   .sk-grid { grid-template-columns: 1fr; }
@@ -557,7 +591,9 @@ p { margin: 0; }
   .page-hero { padding: 46px 0 34px; }
   .page-hero h1 { font-size: clamp(1.95rem, 8vw, 2.5rem); }
   .cta-band h2 { font-size: clamp(1.55rem, 6vw, 2rem); }
-  .back-to-top { width: 42px; height: 42px; bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .float-stack { bottom: calc(64px + env(safe-area-inset-bottom)); right: 14px; }
+  .float-btn--desk { display: none; }
+  .back-to-top { width: 42px; height: 42px; }
   .mobile-nav .cta-btn { display: flex; width: 100%; justify-content: flex-start; }
 }
 @media (max-width: 540px) {
@@ -575,7 +611,12 @@ p { margin: 0; }
   .logo-text span { display: none; }
   .reserve-grid { grid-template-columns: 1fr; }
   .reserve-name { grid-column: span 1; }
-  .back-to-top { bottom: calc(64px + env(safe-area-inset-bottom)); right: 12px; }
+  .float-stack { bottom: calc(64px + env(safe-area-inset-bottom)); right: 12px; }
+  .menu-line { flex-wrap: wrap; row-gap: 4px; }
+  .menu-line h3 { flex: 1 1 auto; min-width: 0; }
+  .menu-line .badge { font-size: 0.68rem; padding: 3px 8px; }
+  .menu-dots { display: none; }
+  .menu-line .price-tag { margin-left: auto; }
   .facts-row { gap: 10px; font-size: 0.86rem; padding: 16px 0; }
   .fact-sep { display: none; }
   .footer-grid { gap: 26px; padding: 36px 0 24px; }

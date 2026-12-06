@@ -63,7 +63,7 @@ export default function Footer() {
                 <h3>Visit Us</h3>
                 <p>{site.address.replace(", Pakistan", "")}</p>
                 <div className="footer-overlay-call">
-                  <CtaButton href={site.phoneHref} icon="call" small>
+                  <CtaButton href={site.phoneHref} icon="call" light>
                     Call to Reserve
                   </CtaButton>
                 </div>
@@ -75,7 +75,7 @@ export default function Footer() {
 
       <div className="footer-bottombar">
         <div className="container footer-bottombar-inner">
-          <span>© Côte Rôtie, Clifton Karachi. All rights reserved.</span>
+          <span>© 2026 Côte Rôtie — Clifton, Karachi</span>
           <span>Brunch on weekends · Dine-in · Terrace</span>
         </div>
       </div>

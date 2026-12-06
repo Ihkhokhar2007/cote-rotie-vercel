@@ -60,67 +60,51 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* 2 — Rating summary + breakdown */}
+      {/* 2 — Rating summary */}
       <section className="section reveal-scroll">
         <div className="container">
-          <div className="rating-hero" style={{ marginBottom: 44 }}>
+          <div className="rating-hero">
             <div className="rating-big">{site.rating}</div>
             <div className="stars" aria-label="Rated 4.3 out of 5">★★★★☆</div>
             <p className="muted">{site.reviewCountLabel} Google reviews · Clifton, Karachi</p>
           </div>
-
-          <div className="grid-2" style={{ alignItems: "stretch", gap: 26 }}>
-            <article className="theme-card">
-              <h3>Rating breakdown</h3>
-              <p style={{ marginBottom: 16 }}>From {site.reviewCountLabel} Google reviews:</p>
-              <div className="rating-bars">
-                {breakdown.map((b) => (
-                  <div className="rating-bar-row" key={b.stars}>
-                    <span className="rating-bar-label">{b.stars}★</span>
-                    <span className="rating-bar-track" aria-hidden="true">
-                      <span className="rating-bar-fill" style={{ width: `${Math.round((b.count / total) * 100)}%` }} />
-                    </span>
-                    <span className="rating-bar-count">{b.count.toLocaleString()}</span>
-                  </div>
-                ))}
-              </div>
-              <p style={{ marginTop: 14 }}>
-                Most guests rate Côte Rôtie four stars or above.
-              </p>
-            </article>
-            <article className="theme-card">
-              <h3>Read &amp; write reviews</h3>
-              <p>
-                Every review lives on our Google Business Profile — read what guests say in
-                their own words, see photos, and leave your own review after your visit.
-                You can also find Côte Rôtie on TripAdvisor.
-              </p>
-              <p style={{ marginTop: 14 }}>
-                <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
-                  Open our Google profile ↗
-                </a>
-              </p>
-              <p style={{ marginTop: 10 }}>
-                <a href={site.tripadvisor} target="_blank" rel="noreferrer" className="text-link">
-                  Côte Rôtie on TripAdvisor ↗
-                </a>
-              </p>
-              <p style={{ marginTop: 10 }}>
-                <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="text-link">
-                  Find us on Google Maps ↗
-                </a>
-              </p>
-            </article>
-          </div>
         </div>
       </section>
 
-      {/* 3 — What guests mention */}
+      {/* 3 — Rating breakdown visual */}
       <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container">
           <div className="center" style={{ marginBottom: 26 }}>
-            <p className="eyebrow">In Guests&apos; Words, Summarized</p>
-            <h2 style={{ fontSize: "2rem" }}>What guests mention</h2>
+            <p className="eyebrow">Rating Breakdown</p>
+            <h2 style={{ fontSize: "2rem" }}>How the stars add up</h2>
+            <div className="rule" />
+          </div>
+          <article className="theme-card" style={{ maxWidth: 720, margin: "0 auto" }}>
+            <p style={{ marginBottom: 16 }}>From {site.reviewCountLabel} Google reviews:</p>
+            <div className="rating-bars">
+              {breakdown.map((b) => (
+                <div className="rating-bar-row" key={b.stars}>
+                  <span className="rating-bar-label">{b.stars}★</span>
+                  <span className="rating-bar-track" aria-hidden="true">
+                    <span className="rating-bar-fill" style={{ width: `${Math.round((b.count / total) * 100)}%` }} />
+                  </span>
+                  <span className="rating-bar-count">{b.count.toLocaleString()}</span>
+                </div>
+              ))}
+            </div>
+            <p style={{ marginTop: 14 }}>
+              Most guests rate Côte Rôtie four stars or above.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* 4 — What Guests Love */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <div className="center" style={{ marginBottom: 26 }}>
+            <p className="eyebrow">What Guests Love</p>
+            <h2 style={{ fontSize: "2rem" }}>What guests mention most</h2>
             <div className="rule" />
           </div>
           <div className="grid-2 themes-grid">
@@ -134,7 +118,36 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* 4 — Moments guests share */}
+      {/* 5 — Read & write reviews */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container">
+          <article className="theme-card" style={{ maxWidth: 720, margin: "0 auto" }}>
+            <h3>Read &amp; write reviews</h3>
+            <p>
+              Every review lives on our Google Business Profile — read what guests say in
+              their own words, see photos, and leave your own review after your visit.
+              You can also find Côte Rôtie on TripAdvisor.
+            </p>
+            <p style={{ marginTop: 14 }}>
+              <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
+                Open our Google profile ↗
+              </a>
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <a href={site.tripadvisor} target="_blank" rel="noreferrer" className="text-link">
+                Côte Rôtie on TripAdvisor ↗
+              </a>
+            </p>
+            <p style={{ marginTop: 10 }}>
+              <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="text-link">
+                Find us on Google Maps ↗
+              </a>
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* 6 — Moments guests share */}
       <section className="section-tight reveal-scroll signatures-band">
         <div className="container">
           <div className="center" style={{ marginBottom: 26 }}>
@@ -159,7 +172,7 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* 5 — CTA */}
+      {/* 7 — CTA */}
       <section className="section reveal-scroll">
         <div className="container center">
           <p className="eyebrow">Your Turn</p>

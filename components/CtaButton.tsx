@@ -34,6 +34,8 @@ type Props = {
   children: ReactNode;
   external?: boolean;
   small?: boolean;
+  /** White pill for dark/photo backgrounds (footer Visit Us card). */
+  light?: boolean;
   className?: string;
   ariaLabel?: string;
 };
@@ -70,10 +72,11 @@ export default function CtaButton({
   children,
   external = false,
   small = false,
+  light = false,
   className,
   ariaLabel,
 }: Props) {
-  const classes = `cta-btn cta-btn--${icon}${small ? " cta-btn--sm" : ""}${className ? ` ${className}` : ""}`;
+  const classes = `cta-btn cta-btn--${icon}${small ? " cta-btn--sm" : ""}${light ? " cta-btn--light" : ""}${className ? ` ${className}` : ""}`;
   const content = (
     <>
       <span className="cta-btn__icon" aria-hidden="true">

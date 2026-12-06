@@ -21,6 +21,14 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   const breads = menuItems.filter((i) => i.category === "Breads");
+  const recommendations = menuItems.filter((i) => i.popular);
+  const brunchNames = [
+    "French Omelette with Gruyère Cheese",
+    "Smoked Salmon Toast, Pickled Tomatoes",
+    "Latte, Flat White, Cappuccino",
+    "Frothy Iced Coffee",
+  ];
+  const brunch = menuItems.filter((i) => brunchNames.includes(i.name));
 
   return (
     <>
@@ -108,7 +116,68 @@ export default function MenuPage() {
         </div>
       </section>
 
-      {/* 5 — Breads & takeaway */}
+      {/* 5 — Chef's Recommendations */}
+      <section className="section reveal-scroll">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 30 }}>
+            <p className="eyebrow">Chef&apos;s Recommendations</p>
+            <h2 style={{ fontSize: "2rem" }}>Start with the favourites</h2>
+            <div className="rule" />
+            <p className="lead">The dishes guests order most at Côte Rôtie.</p>
+          </div>
+          <div className="menu-card">
+            <div className="menu-list">
+              {recommendations.map((item) => (
+                <article className="menu-item" key={item.name}>
+                  <div className="menu-line">
+                    <h3>{item.name}</h3>
+                    <span className="badge">Popular</span>
+                    <span className="menu-dots" aria-hidden="true" />
+                    <span className="price-tag">{formatPrice(item.price)}</span>
+                  </div>
+                  {item.description && <p>{item.description}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6 — Brunch Highlights */}
+      <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
+        <div className="container grid-2">
+          <div className="img-frame">
+            <Image
+              src="/images/brunch-coffee.jpg"
+              alt="Brunch plate with coffee at Côte Rôtie"
+              width={1600}
+              height={1200}
+              loading="lazy"
+            />
+          </div>
+          <div>
+            <p className="eyebrow">Brunch Highlights</p>
+            <h2 style={{ fontSize: "2rem", marginBottom: 14 }}>Weekend brunch, from 11:30 AM</h2>
+            <p className="muted" style={{ marginBottom: 18 }}>
+              Saturday and Sunday brunch on the terrace — the French omelette with Gruyère,
+              smoked salmon toast, and coffee from the espresso bar.
+            </p>
+            <div className="menu-list" style={{ gridTemplateColumns: "1fr" }}>
+              {brunch.map((item) => (
+                <article className="menu-item" key={item.name}>
+                  <div className="menu-line">
+                    <h3>{item.name}</h3>
+                    <span className="menu-dots" aria-hidden="true" />
+                    <span className="price-tag">{formatPrice(item.price)}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 — Breads & takeaway */}
       <section className="section reveal-scroll">
         <div className="container">
           <div className="center" style={{ marginBottom: 30 }}>
@@ -134,7 +203,7 @@ export default function MenuPage() {
         </div>
       </section>
 
-      {/* 6 — Reserve CTA */}
+      {/* 8 — Reserve CTA */}
       <section className="section reveal-scroll" style={{ paddingTop: 0 }}>
         <div className="container center">
           <p className="eyebrow">Reservations</p>

@@ -6,7 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 import CtaButton from "@/components/CtaButton";
-import { CompassIcon, FacebookIcon, InstagramIcon, MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/SocialIcons";
+import OpenNow from "@/components/OpenNow";
+import { CompassIcon, FacebookIcon, InstagramIcon } from "@/components/SocialIcons";
 
 const links = [
   { href: "/", label: "Home" },
@@ -37,15 +38,11 @@ export default function Header() {
       <div className="top-bar">
         <div className="container top-bar-inner">
           <span className="top-bar-left">
-            <CompassIcon size={15} /> Clifton, Karachi · Open today from 12:00 PM
+            <CompassIcon size={15} /> Clifton, Karachi · <OpenNow />
           </span>
           <span className="top-bar-social">
             <a href={site.instagram} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Instagram"><InstagramIcon size={16} /></a>
             <a href={site.facebook} target="_blank" rel="noreferrer" aria-label="Côte Rôtie on Facebook"><FacebookIcon size={16} /></a>
-            <a href={site.mapsUrl} target="_blank" rel="noreferrer" aria-label="Get directions on Google Maps"><CompassIcon size={16} /></a>
-            <a href={site.phoneHref} aria-label={`Call ${site.phoneDisplay}`}><PhoneIcon size={16} /></a>
-            <a href={site.emailHref} aria-label="Email us"><MailIcon size={16} /></a>
-            <a href={site.whatsappHref} target="_blank" rel="noreferrer" aria-label="Message on WhatsApp"><WhatsAppIcon size={16} /></a>
           </span>
         </div>
       </div>

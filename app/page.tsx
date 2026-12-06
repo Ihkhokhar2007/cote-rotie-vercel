@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import ReservationHelper from "@/components/ReservationHelper";
 import CtaButton from "@/components/CtaButton";
+import OpenNow from "@/components/OpenNow";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import { site } from "@/lib/site";
 import { formatPrice, menuItems } from "@/lib/menu";
@@ -47,9 +48,9 @@ export default function HomePage() {
         <div className="container hero-h9-wrap">
           <div className="hero-content reveal">
             <p className="kicker hero-kicker">Côte Rôtie · Clifton, Karachi</p>
-            <h1>French classics, served on a Karachi terrace.</h1>
+            <h1>French classics on a Karachi terrace.</h1>
             <p className="tagline">
-              Modern bistro inside Alliance Française — by Chef Faheem Jaffer, since 2015.
+              Modern bistro by <strong>Chef Faheem Jaffer</strong> — <strong>since 2015</strong> · Alliance Française, Clifton
             </p>
             <div className="hero-actions">
               <CtaButton href={site.phoneHref} icon="call">
@@ -61,7 +62,7 @@ export default function HomePage() {
             </div>
             <p className="hero-meta">
               <span><strong>★ {site.rating}</strong> · {site.reviewCountLabel} Google reviews</span>
-              <span>Open today from 12:00 PM</span>
+              <OpenNow />
               <span>Brunch on weekends</span>
             </p>
           </div>
