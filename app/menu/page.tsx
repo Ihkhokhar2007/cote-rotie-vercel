@@ -132,7 +132,6 @@ export default function MenuPage() {
                   <div className="menu-line">
                     <h3>{item.name}</h3>
                     <span className="badge">Popular</span>
-                    <span className="menu-dots" aria-hidden="true" />
                     <span className="price-tag">{formatPrice(item.price)}</span>
                   </div>
                   {item.description && <p>{item.description}</p>}
@@ -167,7 +166,6 @@ export default function MenuPage() {
                 <article className="menu-item" key={item.name}>
                   <div className="menu-line">
                     <h3>{item.name}</h3>
-                    <span className="menu-dots" aria-hidden="true" />
                     <span className="price-tag">{formatPrice(item.price)}</span>
                   </div>
                 </article>
@@ -192,7 +190,6 @@ export default function MenuPage() {
                 <article className="menu-item" key={item.name}>
                   <div className="menu-line">
                     <h3>{item.name}</h3>
-                    <span className="menu-dots" aria-hidden="true" />
                     <span className="price-tag">{formatPrice(item.price)}</span>
                   </div>
                   {item.description && <p>{item.description}</p>}

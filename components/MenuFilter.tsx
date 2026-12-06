@@ -43,7 +43,6 @@ function MenuItemRow({ item }: { item: MenuItem }) {
       <div className="menu-line">
         <h3>{item.name}</h3>
         {item.popular && <span className="badge">Popular</span>}
-        <span className="menu-dots" aria-hidden="true" />
         <span className="price-tag">{formatPrice(item.price)}</span>
       </div>
       {item.description && <p>{item.description}</p>}
@@ -68,24 +67,24 @@ export default function MenuFilter() {
 
   return (
     <div>
-      <div className="menu-search">
+      <form className="menu-search" onSubmit={(e) => e.preventDefault()} role="search">
         <label htmlFor="menu-search-input" className="sr-only">Search the menu</label>
-        <span className="menu-search-field">
-          <SearchIcon size={18} className="menu-search-icon" />
+        <div className="menu-search-bar">
+          <span className="menu-search-ico" aria-hidden="true">
+            <SearchIcon size={17} />
+          </span>
           <input
             id="menu-search-input"
             type="search"
-            placeholder="Search dishes — try steak, prawn, brunch…"
+            placeholder="Search the menu… try “steak”"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-        </span>
-        {query && (
-          <button type="button" className="filter-btn" onClick={() => setQuery("")}>
-            Clear
+          <button type="submit" className="menu-search-btn" aria-label="Search the menu">
+            Search
           </button>
-        )}
-      </div>
+        </div>
+      </form>
       <div className="filters" role="tablist" aria-label="Menu categories">
         {categories.map((c) => {
           const Icon = categoryIcons[c];

@@ -3,7 +3,7 @@ import Image from "next/image";
 import ReservationHelper from "@/components/ReservationHelper";
 import FaqAccordion from "@/components/FaqAccordion";
 import CtaButton from "@/components/CtaButton";
-import { FacebookIcon, InstagramIcon, MapPinIcon } from "@/components/SocialIcons";
+import { CompassIcon, FacebookIcon, InstagramIcon, MapPinIcon, StarIcon } from "@/components/SocialIcons";
 import { site } from "@/lib/site";
 import { faqSchema, type FaqItem } from "@/lib/schema";
 
@@ -229,42 +229,48 @@ export default function VisitPage() {
         </div>
       </section>
 
-      {/* 7 — Follow & find us */}
+      {/* 7 — Find Us Online */}
       <section className="section reveal-scroll">
         <div className="container">
-          <div className="center" style={{ marginBottom: 24 }}>
-            <p className="eyebrow">Follow &amp; Find Us</p>
-            <h2 style={{ fontSize: "2rem" }}>Côte Rôtie online</h2>
-          </div>
-          <div className="grid-3 profile-cards">
-            <a className="profile-card" href={site.instagram} target="_blank" rel="noreferrer">
-              <InstagramIcon size={24} />
-              <strong>Instagram</strong>
-              <span>{site.instagramHandle} · 25.6K followers</span>
-              <span className="profile-cta">View profile ↗</span>
-            </a>
-            <a className="profile-card" href={site.facebook} target="_blank" rel="noreferrer">
-              <FacebookIcon size={24} />
-              <strong>Facebook</strong>
-              <span>Côte Rôtie, Karachi · 26K followers</span>
-              <span className="profile-cta">View page ↗</span>
-            </a>
-            <a className="profile-card" href={site.mapsUrl} target="_blank" rel="noreferrer">
-              <MapPinIcon size={24} />
-              <strong>Google Maps</strong>
-              <span>★ {site.rating} · {site.reviewCountLabel} reviews · Directions</span>
-              <span className="profile-cta">Open in Maps ↗</span>
-            </a>
-          </div>
-          <div className="center" style={{ marginTop: 22 }}>
-            <a href={site.googleProfile} target="_blank" rel="noreferrer" className="text-link">
-              See our Google Business Profile — reviews, photos &amp; updates ↗
-            </a>
-          </div>
-          <div className="center" style={{ marginTop: 30 }}>
-            <CtaButton href={site.phoneHref} icon="call">
-              Call to Reserve
-            </CtaButton>
+          <div className="find-online-card">
+            <div className="center" style={{ marginBottom: 28 }}>
+              <p className="eyebrow">Follow &amp; Find Us</p>
+              <h2 style={{ fontSize: "2rem" }}>Find Us Online</h2>
+              <div className="rule" />
+              <p className="muted">Photos, reviews, hours, and directions — every Côte Rôtie profile in one place.</p>
+            </div>
+            <div className="online-grid">
+              <a className="online-card" href={site.instagram} target="_blank" rel="noreferrer">
+                <span className="online-card-ico"><InstagramIcon size={22} /></span>
+                <strong>Instagram</strong>
+                <span>{site.instagramHandle}</span>
+              </a>
+              <a className="online-card" href={site.facebook} target="_blank" rel="noreferrer">
+                <span className="online-card-ico"><FacebookIcon size={22} /></span>
+                <strong>Facebook</strong>
+                <span>Reviews &amp; photos</span>
+              </a>
+              <a className="online-card" href={site.mapsUrl} target="_blank" rel="noreferrer">
+                <span className="online-card-ico"><CompassIcon size={22} /></span>
+                <strong>Google Maps</strong>
+                <span>Directions · ★ {site.rating} · {site.reviewCountLabel} reviews</span>
+              </a>
+              <a className="online-card" href={site.googleProfile} target="_blank" rel="noreferrer">
+                <span className="online-card-ico"><MapPinIcon size={22} /></span>
+                <strong>Google Business Profile</strong>
+                <span>Profile &amp; hours</span>
+              </a>
+              <a className="online-card" href={site.tripadvisor} target="_blank" rel="noreferrer">
+                <span className="online-card-ico"><StarIcon size={22} /></span>
+                <strong>TripAdvisor</strong>
+                <span>Guest reviews</span>
+              </a>
+            </div>
+            <div className="center" style={{ marginTop: 30 }}>
+              <CtaButton href={site.phoneHref} icon="call">
+                Call to Reserve
+              </CtaButton>
+            </div>
           </div>
         </div>
       </section>

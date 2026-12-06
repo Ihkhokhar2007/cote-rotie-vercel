@@ -84,10 +84,10 @@ export default function Header() {
             <Link key={l.href} href={l.href} className={isActive(l.href) ? "active" : undefined} onClick={() => setOpen(false)}>{l.label}</Link>
           ))}
           <div className="mobile-nav-cta">
-            <CtaButton href={site.phoneHref} icon="call" small>
-              Call to Reserve — {site.phoneDisplay}
+            <CtaButton href={site.phoneHref} icon="call" className="cta-btn--mobile-nav">
+              Call to Reserve
             </CtaButton>
-            <CtaButton href={site.whatsappHref} icon="whatsapp" external small>
+            <CtaButton href={site.whatsappHref} icon="whatsapp" external className="cta-btn--mobile-nav">
               Message on WhatsApp
             </CtaButton>
           </div>
