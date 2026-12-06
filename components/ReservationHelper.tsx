@@ -85,7 +85,7 @@ export default function ReservationHelper({ compact = false }: { compact?: boole
       </div>
       <div className="reserve-actions">
         <CtaButton href={site.phoneHref} icon="call">
-          Call to Reserve — {site.phoneDisplay}
+          Call to Reserve
         </CtaButton>
         <CtaButton href={href} icon="whatsapp" external>
           Send Details on WhatsApp
